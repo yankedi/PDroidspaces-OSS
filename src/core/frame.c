@@ -47,14 +47,14 @@ int ds_recv_frame_hdr(int fd, uint8_t *type_out, uint32_t *len_out) {
   return 0;
 }
 
-/* An abstract unix address for name. The length is exact, with no trailing
- * NUL, so "droidspaces" and "droidspaces/x/command" never collide. */
-socklen_t ds_abstract_addr(struct sockaddr_un *addr, const char *name) {
+/* A filesystem unix domain socket address for path. Returns 0 if path is
+ * empty or would be truncated in sun_path. */
+socklen_t ds_unix_addr(struct sockaddr_un *addr, const char *path) {
   memset(addr, 0, sizeof(*addr));
   addr->sun_family = AF_UNIX;
-  size_t nlen = strlen(name);
-  if (nlen > sizeof(addr->sun_path) - 1)
-    nlen = sizeof(addr->sun_path) - 1;
-  memcpy(addr->sun_path + 1, name, nlen);
-  return (socklen_t)(offsetof(struct sockaddr_un, sun_path) + 1 + nlen);
+  size_t plen = strlen(path);
+  if (plen == 0 || plen >= sizeof(addr->sun_path))
+    return 0;
+  memcpy(addr->sun_path, path, plen + 1);
+  return (socklen_t)(offsetof(struct sockaddr_un, sun_path) + plen + 1);
 }

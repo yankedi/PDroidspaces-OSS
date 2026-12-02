@@ -614,6 +614,16 @@ reboot_loop:;
   ds_net_stop_route_monitor();
   ds_dhcp_server_stop();
 
+  {
+    int is_internal_reboot =
+        (WIFEXITED(status) && WEXITSTATUS(status) == DS_REBOOT_EXIT);
+    int init_still_alive =
+        (cfg->container_pid > 0 && cfg->ns_inode &&
+         ds_get_pid_ns_inode(cfg->container_pid) == cfg->ns_inode);
+    if (!is_internal_reboot && !init_still_alive)
+      ds_cmd_serve_stop();
+  }
+
   /* Our container is gone. Take the lifecycle lock, waiting for any command
    * that is working on this container to finish, and only then look at what
    * is on disk. The pidfile, mount point and cgroup are keyed by name, so
@@ -730,6 +740,7 @@ reboot_loop:;
   cleanup_container_resources(cfg, 0, 0, 0);
 
 monitor_cleanup_and_exit:
+  ds_cmd_serve_stop();
   ds_container_unlock(lifecycle_fd);
   ds_container_release_supervision();
   /* Capture any final console output, then close the background console log. */

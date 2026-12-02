@@ -18,28 +18,44 @@
 
 #include "internal.h"
 
-#define DS_CMD_PREFIX "droidspaces/"
-#define DS_CMD_SUFFIX "/command"
+#define DS_CMD_SUBDIR "cmd"
+#define DS_CMD_SUFFIX ".cmd"
 /* A booted config never comes near this; it only bounds what we allocate */
 #define DS_CMD_REPLY_MAX (1024 * 1024)
 
-/* droidspaces/<safe name>/command, or droidspaces/#<hash>/command for a name
+static int cmd_sock_dir(char *out, size_t size) {
+  const char *sock_dir = get_sock_dir();
+  if (!sock_dir || !sock_dir[0])
+    return -1;
+  int r = snprintf(out, size, "%s/" DS_CMD_SUBDIR, sock_dir);
+  return (r > 0 && (size_t)r < size) ? 0 : -1;
+}
+
+/* <sock_dir>/cmd/<safe name>.cmd, or <sock_dir>/cmd/#<hash>.cmd for a name
  * that would not fit in sun_path. The name is never trusted from the socket
  * either way: discovery asks the monitor for its config, name included. */
-static void cmd_sock_name(const char *name, char *out, size_t size) {
-  char safe[256];
+static int cmd_sock_name(const char *name, char *out, size_t size) {
+  char safe[256], dir[PATH_MAX], tmp[PATH_MAX + 512];
   struct sockaddr_un probe;
+  if (cmd_sock_dir(dir, sizeof(dir)) < 0)
+    return -1;
   sanitize_container_name(name, safe, sizeof(safe));
-  if (strlen(DS_CMD_PREFIX) + strlen(safe) + strlen(DS_CMD_SUFFIX) <
-      sizeof(probe.sun_path) - 1) {
-    snprintf(out, size, DS_CMD_PREFIX "%s" DS_CMD_SUFFIX, safe);
-    return;
+  size_t cap = size < sizeof(probe.sun_path) ? size : sizeof(probe.sun_path);
+  int r = snprintf(tmp, sizeof(tmp), "%s/%s" DS_CMD_SUFFIX, dir, safe);
+  if (r > 0 && (size_t)r < cap) {
+    memcpy(out, tmp, (size_t)r + 1);
+    return 0;
   }
   uint64_t h = 1469598103934665603ULL; /* FNV-1a 64 */
   for (const unsigned char *c = (const unsigned char *)safe; *c; c++)
     h = (h ^ *c) * 1099511628211ULL;
-  snprintf(out, size, DS_CMD_PREFIX "#%016llx" DS_CMD_SUFFIX,
-           (unsigned long long)h);
+  r = snprintf(tmp, sizeof(tmp), "%s/#%016llx" DS_CMD_SUFFIX, dir,
+               (unsigned long long)h);
+  if (r > 0 && (size_t)r < cap) {
+    memcpy(out, tmp, (size_t)r + 1);
+    return 0;
+  }
+  return -1;
 }
 
 static void set_timeouts(int fd, int seconds) {
@@ -55,21 +71,69 @@ static char *g_reply;
 static uint32_t g_reply_len;
 static int g_listen = -1, g_conn = -1;
 static char g_name[256];
+static char g_listen_path[sizeof(((struct sockaddr_un *)0)->sun_path)];
+static int g_stopping;
 
-static int cmd_listen(const char *name) {
-  char sock[128];
-  cmd_sock_name(name, sock, sizeof(sock));
+static int cmd_sock_is_alive(const char *path) {
   struct sockaddr_un addr;
-  socklen_t alen = ds_abstract_addr(&addr, sock);
+  socklen_t alen = ds_unix_addr(&addr, path);
+  if (alen == 0)
+    return 1;
+  int fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0);
+  if (fd < 0)
+    return 1;
+  int rc = connect(fd, (struct sockaddr *)&addr, alen);
+  int err = errno;
+  close(fd);
+  if (rc == 0 || err == EAGAIN)
+    return 1;
+  if (err == ENOENT || err == ECONNREFUSED)
+    return 0;
+  return 1;
+}
+
+static int cmd_listen(const char *name, char *bound_path, size_t bound_size) {
+  char cdir[PATH_MAX];
+  char sock[sizeof(((struct sockaddr_un *)0)->sun_path)];
+  ensure_workspace();
+  if (cmd_sock_dir(cdir, sizeof(cdir)) < 0 ||
+      (mkdir_p(cdir, 0700) < 0 && errno != EEXIST))
+    return -1;
+  if (chmod(cdir, 0700) < 0) {
+    /* ignore */
+  }
+  if (cmd_sock_name(name, sock, sizeof(sock)) < 0) {
+    errno = ENAMETOOLONG;
+    return -1;
+  }
+  if (cmd_sock_is_alive(sock)) {
+    errno = EADDRINUSE;
+    return -1;
+  }
+  unlink(sock);
+  struct sockaddr_un addr;
+  socklen_t alen = ds_unix_addr(&addr, sock);
+  if (alen == 0) {
+    errno = ENAMETOOLONG;
+    return -1;
+  }
   int fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0);
   if (fd < 0)
     return -1;
-  if (bind(fd, (struct sockaddr *)&addr, alen) < 0 || listen(fd, 8) < 0) {
-    int err = errno;
+  mode_t old_mask = umask(0177);
+  int ret = bind(fd, (struct sockaddr *)&addr, alen);
+  int err = errno;
+  umask(old_mask);
+  if (ret < 0 || listen(fd, 8) < 0) {
+    if (ret == 0)
+      err = errno;
+    if (ret == 0)
+      unlink(sock);
     close(fd);
     errno = err;
     return -1;
   }
+  safe_strncpy(bound_path, sock, bound_size);
   return fd;
 }
 
@@ -95,8 +159,22 @@ void ds_cmd_publish(struct ds_config *cfg) {
   char *old = g_reply;
   g_reply = msg;
   g_reply_len = len;
-  if (msg && g_listen < 0)
-    g_listen = cmd_listen(g_name);
+  if (msg && !g_stopping && g_listen < 0)
+    g_listen = cmd_listen(g_name, g_listen_path, sizeof(g_listen_path));
+  pthread_mutex_unlock(&g_reply_lock);
+  free(old);
+}
+
+void ds_cmd_serve_stop(void) {
+  pthread_mutex_lock(&g_reply_lock);
+  g_stopping = 1;
+  char *old = g_reply;
+  g_reply = NULL;
+  g_reply_len = 0;
+  if (g_listen_path[0]) {
+    unlink(g_listen_path);
+    g_listen_path[0] = '\0';
+  }
   pthread_mutex_unlock(&g_reply_lock);
   free(old);
 }
@@ -143,11 +221,27 @@ static void *serve_loop(void *arg) {
      * takes, so a child never inherits one g_listen does not name. */
     int err = 0;
     pthread_mutex_lock(&g_reply_lock);
+    if (g_stopping) {
+      if (g_listen_path[0]) {
+        unlink(g_listen_path);
+        g_listen_path[0] = '\0';
+      }
+      if (g_listen >= 0) {
+        close(g_listen);
+        g_listen = -1;
+      }
+      pthread_mutex_unlock(&g_reply_lock);
+      break;
+    }
     int live = g_reply != NULL;
     if (live && g_listen < 0) {
-      g_listen = cmd_listen(g_name);
+      g_listen = cmd_listen(g_name, g_listen_path, sizeof(g_listen_path));
       err = errno;
     } else if (!live && g_listen >= 0) {
+      if (g_listen_path[0]) {
+        unlink(g_listen_path);
+        g_listen_path[0] = '\0';
+      }
       close(g_listen);
       g_listen = -1;
     }
@@ -183,6 +277,7 @@ static void fork_child(void) {
   if (g_conn >= 0)
     close(g_conn);
   g_listen = g_conn = -1;
+  g_listen_path[0] = '\0';
   pthread_mutex_unlock(&g_reply_lock);
 }
 
@@ -194,25 +289,22 @@ void ds_cmd_serve_start(const char *name) {
     pthread_detach(tid);
 }
 
-/* The next listener on an abstract name in the kernel's table of unix
- * sockets: its name without the '@', and its inode. Lines are Num RefCount
- * Protocol Flags Type St Inode Path. Listening sockets carry __SO_ACCEPTCON
- * in Flags, 00010000; their accepted connections show the same path and are
- * skipped. Only our network namespace's sockets are listed, and an abstract
- * name has one listener in it. */
+/* The next listener on a filesystem socket path in the kernel's table of
+ * unix sockets: its path and inode. Lines are Num RefCount Protocol Flags
+ * Type St Inode Path. Listening sockets carry __SO_ACCEPTCON in Flags,
+ * 00010000; their accepted connections show the same path and are skipped. */
 static int next_listener(FILE *f, char path[256], unsigned long *ino) {
   char line[512], flags[16];
   while (fgets(line, sizeof(line), f))
     if (sscanf(line, "%*s %*s %*s %15s %*s %*s %lu %255s", flags, ino, path) ==
             3 &&
-        strcmp(flags, "00010000") == 0 && path[0] == '@') {
-      memmove(path, path + 1, strlen(path));
+        strcmp(flags, "00010000") == 0 && path[0] == '/') {
       return 1;
     }
   return 0;
 }
 
-/* The inode of the socket listening on the abstract name sock, or 0 */
+/* The inode of the socket listening on path sock, or 0 */
 static unsigned long listener_inode(const char *sock) {
   FILE *f = fopen("/proc/net/unix", "re");
   if (!f)
@@ -271,13 +363,15 @@ static pid_t reply_pid(const char *buf) {
   return (pid_t)ntohl(p);
 }
 
-/* Ask the monitor behind the abstract socket sock for its reply. ino is the
+/* Ask the monitor behind the unix socket sock for its reply. ino is the
  * listener's inode if the caller already read it from /proc/net/unix, else
  * 0. *out is malloc'd and NUL-terminated. */
 static int cmd_query(const char *sock, unsigned long ino, char **out,
                      uint32_t *len) {
   struct sockaddr_un addr;
-  socklen_t alen = ds_abstract_addr(&addr, sock);
+  socklen_t alen = ds_unix_addr(&addr, sock);
+  if (alen == 0)
+    return -1;
   /* Non-blocking only for connect: a listener with a full backlog, which a
    * squatter can leave, fails it at once instead of after the timeout */
   int fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0);
@@ -335,14 +429,16 @@ static int cmd_config(const char *sock, unsigned long ino,
 
 int ds_cmd_get_config(const char *name, struct ds_config *cfg, pid_t *pid) {
   char sock[128];
-  cmd_sock_name(name, sock, sizeof(sock));
+  if (cmd_sock_name(name, sock, sizeof(sock)) < 0)
+    return -1;
   return cmd_config(sock, 0, cfg, pid);
 }
 
 pid_t ds_cmd_get_pid(const char *name) {
   char sock[128], *buf;
   uint32_t len;
-  cmd_sock_name(name, sock, sizeof(sock));
+  if (cmd_sock_name(name, sock, sizeof(sock)) < 0)
+    return 0;
   if (cmd_query(sock, 0, &buf, &len) < 0)
     return 0;
   pid_t pid = reply_pid(buf);
@@ -358,6 +454,14 @@ pid_t ds_cmd_get_pid(const char *name) {
 int ds_cmd_for_each(void (*visit)(struct ds_config *booted, pid_t pid,
                                   void *arg),
                     void *arg) {
+  char cdir[PATH_MAX], prefix[PATH_MAX + 4];
+  if (cmd_sock_dir(cdir, sizeof(cdir)) < 0)
+    return 0;
+  int pr = snprintf(prefix, sizeof(prefix), "%s/", cdir);
+  if (pr <= 0 || (size_t)pr >= sizeof(prefix))
+    return 0;
+  size_t plen = (size_t)pr;
+
   FILE *f = fopen("/proc/net/unix", "re");
   if (!f)
     return 0;
@@ -366,7 +470,7 @@ int ds_cmd_for_each(void (*visit)(struct ds_config *booted, pid_t pid,
   int visited = 0;
   while (next_listener(f, sock, &ino)) {
     size_t n = strlen(sock), sl = strlen(DS_CMD_SUFFIX);
-    if (strncmp(sock, DS_CMD_PREFIX, strlen(DS_CMD_PREFIX)) != 0 || n <= sl ||
+    if (strncmp(sock, prefix, plen) != 0 || n <= plen + sl ||
         strcmp(sock + n - sl, DS_CMD_SUFFIX) != 0)
       continue;
 

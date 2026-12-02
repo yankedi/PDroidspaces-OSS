@@ -11,8 +11,8 @@
  * talks to it via libsu using a dumb client that only does basic socket
  * i/o, avoiding the seccomp traps entirely.
  *
- * we use an abstract socket (@droidspaces) so there's no filesystem mess
- * to clean up when we crash or get killed.
+ * we use a private filesystem unix socket (<workspace>/Sock/daemon.sock)
+ * with strict permissions instead of an abstract socket in the global netns.
  *
  * the wire protocol is just simple typed frames.
  */
@@ -329,11 +329,62 @@ static void ds_selinux_transition(char **argv) {
 
 #undef DS_SELINUX_CTX
 
+static volatile sig_atomic_t g_daemon_stop = 0;
+
+static void daemon_stop_handler(int sig) {
+  (void)sig;
+  g_daemon_stop = 1;
+}
+
+int ds_daemon_sock_path(char *buf, size_t size) {
+  const char *dir = get_sock_dir();
+  if (!dir || !dir[0])
+    return -1;
+  char tmp[PATH_MAX + 32];
+  int r = snprintf(tmp, sizeof(tmp), "%s/%s", dir, DS_DAEMON_SOCK_FILE);
+  if (r <= 0 || (size_t)r >= size)
+    return -1;
+  memcpy(buf, tmp, (size_t)r + 1);
+  return 0;
+}
+
+static int prepare_daemon_sock_dir(void) {
+  const char *dir = get_sock_dir();
+  if (!dir || !dir[0])
+    return -1;
+  if (mkdir_p(dir, 0700) < 0 && errno != EEXIST)
+    return -1;
+  if (is_android()) {
+    if (chmod(dir, 0700) < 0) {
+      /* ignore */
+    }
+  } else {
+    struct group *gr = getgrnam("droidspaces");
+    if (gr) {
+      if (chown(dir, 0, gr->gr_gid) < 0) {
+        /* ignore */
+      }
+      if (chmod(dir, 0750) < 0) {
+        /* ignore */
+      }
+    } else if (chmod(dir, 0700) < 0) {
+      /* ignore */
+    }
+  }
+  return 0;
+}
+
 int ds_daemon_run(int foreground, char **argv) {
   ensure_workspace();
 
+  char sock_path[sizeof(((struct sockaddr_un *)0)->sun_path)];
+  if (ds_daemon_sock_path(sock_path, sizeof(sock_path)) < 0) {
+    ds_error("Daemon socket path exceeds sun_path limit");
+    return 1;
+  }
+
   if (ds_daemon_probe()) {
-    ds_error("Daemon is already running (@%s)", DS_SOCK_NAME);
+    ds_error("Daemon is already running (%s)", sock_path);
     return 1;
   }
 
@@ -343,6 +394,11 @@ int ds_daemon_run(int foreground, char **argv) {
   ds_selinux_transition(argv);
 
   daemonize(foreground);
+
+  if (ds_daemon_probe()) {
+    ds_error("Daemon is already running (%s)", sock_path);
+    return 1;
+  }
 
   /*
    * Pin our absolute path NOW, once, in the final daemon process.
@@ -385,43 +441,82 @@ int ds_daemon_run(int foreground, char **argv) {
     }
   }
 
+  if (prepare_daemon_sock_dir() < 0) {
+    ds_error("daemon: failed to prepare socket directory: %s",
+             strerror(errno));
+    return 1;
+  }
+  unlink(sock_path);
+
+  struct sockaddr_un addr;
+  socklen_t alen = ds_unix_addr(&addr, sock_path);
+  if (alen == 0) {
+    ds_error("daemon: socket path too long: %s", sock_path);
+    return 1;
+  }
+
   int srv = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
   if (srv < 0) {
     ds_error("daemon: socket: %s", strerror(errno));
     return 1;
   }
 
-  struct sockaddr_un addr;
-  socklen_t alen = ds_abstract_addr(&addr, DS_SOCK_NAME);
-  if (bind(srv, (struct sockaddr *)&addr, alen) < 0) {
-    ds_error("daemon: bind(@%s): %s", DS_SOCK_NAME, strerror(errno));
-    if (errno == EADDRINUSE) {
+  mode_t old_mask = umask(0177);
+  int bret = bind(srv, (struct sockaddr *)&addr, alen);
+  int berr = errno;
+  umask(old_mask);
+  if (bret < 0) {
+    ds_error("daemon: bind(%s): %s", sock_path, strerror(berr));
+    if (berr == EADDRINUSE) {
       ds_log("Is another droidspaces daemon stuck? Check 'ps' to see.");
     }
     close(srv);
     return 1;
   }
 
+  if (!is_android()) {
+    struct group *gr = getgrnam("droidspaces");
+    if (gr && chown(sock_path, 0, gr->gr_gid) == 0) {
+      if (chmod(sock_path, 0660) < 0) {
+        /* ignore */
+      }
+    }
+  }
+
   if (listen(srv, DS_BACKLOG) < 0) {
     ds_error("daemon: listen: %s", strerror(errno));
     close(srv);
+    unlink(sock_path);
     return 1;
   }
 
   signal(SIGCHLD, SIG_IGN); /* auto-reap children */
   signal(SIGPIPE, SIG_IGN); /* ignore broken pipes */
+  {
+    struct sigaction sa;
+    memset(&sa, 0, sizeof(sa));
+    sa.sa_handler = daemon_stop_handler;
+    sigemptyset(&sa.sa_mask);
+    sigaction(SIGTERM, &sa, NULL);
+    sigaction(SIGINT, &sa, NULL);
+  }
 
   fprintf(stdout, "\nDroidspaces Daemon - v" DS_VERSION "\n\n");
   fflush(stdout);
-  ds_log("Listening on @" DS_SOCK_NAME " (PID %d)", getpid());
+  ds_log("Listening on %s (PID %d)", sock_path, getpid());
 
-  for (;;) {
+  while (!g_daemon_stop) {
     /* Rotate log if it exceeds 4MB */
     rotate_daemon_log_if_needed();
 
     int conn = accept4(srv, NULL, NULL, SOCK_CLOEXEC);
     if (conn < 0) {
-      if (errno == EINTR || errno == EAGAIN)
+      if (errno == EINTR) {
+        if (g_daemon_stop)
+          break;
+        continue;
+      }
+      if (errno == EAGAIN)
         continue;
       ds_error("accept4: %s", strerror(errno));
       continue;
@@ -429,9 +524,9 @@ int ds_daemon_run(int foreground, char **argv) {
 
     /*
      * Authenticate the peer via the shared authorizer: only root or members of
-     * the 'droidspaces' group, and only from our own PID namespace (the
-     * abstract socket has no filesystem permissions).  Same model as Docker's
-     * unix group.
+     * the 'droidspaces' group, and only from our own PID namespace (defense in
+     * depth on top of socket directory DAC permissions).  Same model as
+     * Docker's unix group.
      */
     if (!ds_peer_authorized(conn, "droidspaces")) {
       const char *msg = "permission denied: only root or 'droidspaces' group "
@@ -450,26 +545,33 @@ int ds_daemon_run(int foreground, char **argv) {
     if (h == 0) {
       close(srv);
       signal(SIGCHLD, SIG_DFL);
+      signal(SIGTERM, SIG_DFL);
+      signal(SIGINT, SIG_DFL);
       /* keep SIGPIPE ignored so we don't die on client disconnect */
       handle_conn(conn);
     }
     close(conn);
   }
   close(srv);
+  unlink(sock_path);
   return 0;
 }
 
 /*
  * Probe whether the daemon is alive.
  *
- * Abstract Unix socket connect() on Linux completes synchronously: the
- * kernel connects in-kernel without a network round-trip, so O_NONBLOCK +
- * poll() buys us nothing here.  A blocking connect() that finds no listener
- * returns ECONNREFUSED immediately.
+ * Local Unix socket connect() on Linux completes synchronously without a
+ * network round-trip.  A blocking connect() that finds no live listener
+ * returns ENOENT or ECONNREFUSED immediately.
  */
 int ds_daemon_probe(void) {
+  char sock_path[sizeof(((struct sockaddr_un *)0)->sun_path)];
   struct sockaddr_un addr;
-  socklen_t alen = ds_abstract_addr(&addr, DS_SOCK_NAME);
+  if (ds_daemon_sock_path(sock_path, sizeof(sock_path)) < 0)
+    return 0;
+  socklen_t alen = ds_unix_addr(&addr, sock_path);
+  if (alen == 0)
+    return 0;
   int s = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
   if (s < 0)
     return 0;

@@ -80,8 +80,13 @@ int ds_client_run(int argc, char **argv, const char *cmd, int want_stdin) {
   /* try to connect - single pass for execution path, retry loop only for 1st
    * connect */
   int sock = -1;
+  char sock_path[sizeof(((struct sockaddr_un *)0)->sun_path)];
   struct sockaddr_un addr;
-  socklen_t alen = ds_abstract_addr(&addr, DS_SOCK_NAME);
+  if (ds_daemon_sock_path(sock_path, sizeof(sock_path)) < 0)
+    return -2;
+  socklen_t alen = ds_unix_addr(&addr, sock_path);
+  if (alen == 0)
+    return -2;
 
   int s = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
   if (s < 0) {

@@ -26,6 +26,7 @@ void cleanup_container_resources(struct ds_config *cfg, pid_t pid,
  * boot cycle; NULL withdraws it and frees the name. */
 void ds_cmd_serve_start(const char *name);
 void ds_cmd_publish(struct ds_config *cfg);
+void ds_cmd_serve_stop(void);
 
 /* Client side. Both fail (-1, 0) when no monitor of ours answers, for example
  * one started by an older build: callers fall back to the host config. */

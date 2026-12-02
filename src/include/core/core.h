@@ -30,7 +30,7 @@ struct sockaddr_un;
 int ds_read_exact(int fd, void *buf, size_t n);
 int ds_send_frame(int fd, uint8_t type, const void *data, uint32_t len);
 int ds_recv_frame_hdr(int fd, uint8_t *type_out, uint32_t *len_out);
-socklen_t ds_abstract_addr(struct sockaddr_un *addr, const char *name);
+socklen_t ds_unix_addr(struct sockaddr_un *addr, const char *path);
 
 /* fs.c */
 int is_ramfs(const char *path);
@@ -80,6 +80,7 @@ const char *get_workspace_dir(void);
 const char *get_pids_dir(void);
 const char *get_net_dir(void);
 const char *get_logs_dir(void);
+const char *get_sock_dir(void);
 int ensure_workspace(void);
 
 /* platform.c */

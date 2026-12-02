@@ -34,11 +34,27 @@ const char *get_logs_dir(void) {
   return logs_path;
 }
 
+const char *get_sock_dir(void) {
+  static char sock_path[PATH_MAX];
+  int r = snprintf(sock_path, sizeof(sock_path), "%s/%s", get_workspace_dir(),
+                   DS_SOCK_SUBDIR);
+  if (r < 0 || (size_t)r >= sizeof(sock_path))
+    sock_path[0] = '\0';
+  return sock_path;
+}
+
 int ensure_workspace(void) {
   mkdir_p(get_workspace_dir(), 0755);
   mkdir_p(get_pids_dir(), 0755);
   mkdir_p(get_net_dir(), 0755);
   mkdir_p(get_logs_dir(), 0755);
+  const char *sock_dir = get_sock_dir();
+  if (sock_dir[0]) {
+    mkdir_p(sock_dir, 0700);
+    if (is_android() && chmod(sock_dir, 0700) < 0) {
+      /* ignore */
+    }
+  }
 
   return 0;
 }

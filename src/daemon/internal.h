@@ -8,7 +8,7 @@
 #ifndef DS_DAEMON_INTERNAL_H
 #define DS_DAEMON_INTERNAL_H
 
-#define DS_SOCK_NAME "droidspaces"
+#define DS_DAEMON_SOCK_FILE "daemon.sock"
 #define DS_BACKLOG SOMAXCONN
 #define DS_MAX_ARGC 64
 #define DS_MAX_ARG 8192
@@ -68,6 +68,7 @@ void daemon_log_tee(const char *prefix, const char *fmt, ...)
   } while (0)
 
 extern char g_self_path[PATH_MAX];
+int ds_daemon_sock_path(char *buf, size_t size);
 void send_exit(int fd, int code);
 void free_req(ds_req_t *r);
 int recv_req(int fd, ds_req_t *r);
