@@ -239,8 +239,11 @@ int stop_rootfs_locked(struct ds_config *caller_cfg, int skip_unmount,
    * finds them missing, and only the monitor can join it. Wait for that before
    * pulling the rules, or they come back and nobody removes them: the monitor
    * concedes the cleanup to us once it sees the pidfile gone. */
-  if (!unkillable)
+  if (!unkillable) {
     ds_container_wait_helpers(cfg->container_name, 5000);
+    if (cfg->rootfs_img_path[0])
+      ds_container_wait_mount(cfg->container_name, 5000);
+  }
 
   /* 5. Complete resource cleanup. */
   cleanup_container_resources(cfg, pid, skip_unmount, unkillable);

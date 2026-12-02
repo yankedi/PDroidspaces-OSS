@@ -43,6 +43,15 @@ const char *get_sock_dir(void) {
   return sock_path;
 }
 
+const char *get_mnt_dir(void) {
+  static char mnt_path[PATH_MAX];
+  int r = snprintf(mnt_path, sizeof(mnt_path), "%s/%s", get_workspace_dir(),
+                   DS_MNT_SUBDIR);
+  if (r < 0 || (size_t)r >= sizeof(mnt_path))
+    mnt_path[0] = '\0';
+  return mnt_path;
+}
+
 int ensure_workspace(void) {
   mkdir_p(get_workspace_dir(), 0755);
   mkdir_p(get_pids_dir(), 0755);

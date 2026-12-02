@@ -70,6 +70,64 @@ static void restore_from_monitor(struct ds_config *booted, pid_t pid,
   *restored += done;
 }
 
+static void scan_mount_root(const char *root_dir, const pid_t *pids,
+                            size_t count, int *unmanaged, int *orphaned_found) {
+  if (!root_dir || !root_dir[0])
+    return;
+  DIR *md = opendir(root_dir);
+  if (!md)
+    return;
+  struct dirent *ent;
+  while ((ent = readdir(md)) != NULL) {
+    if (ent->d_name[0] == '.')
+      continue;
+
+    char mpath[PATH_MAX];
+    int r = snprintf(mpath, sizeof(mpath), "%s/%s", root_dir, ent->d_name);
+    if (r <= 0 || (size_t)r >= sizeof(mpath))
+      continue;
+
+    /* The directory is named after its container. A live pidfile means the
+     * container is running: a monitor from a build before the lifecycle lock
+     * holds no lock at all, so the lock probe below alone would not protect
+     * it. Unmounted is not the same as orphaned either: a start mounts here
+     * before it writes the pidfile, and a restart keeps the mount while no
+     * instance is running. Both hold the lifecycle lock. */
+    char pf[PATH_MAX];
+    pid_t p;
+    if (resolve_pidfile_from_name(ent->d_name, pf, sizeof(pf)) == 0 &&
+        read_and_validate_pid(pf, &p) == 0)
+      continue;
+    /* An init still running from this image keeps it. One with neither
+     * monitor nor intermediate left is found only this way. */
+    int mounted = is_mountpoint(mpath);
+    pid_t user = mounted ? init_on_mount(mpath, pids, count) : 0;
+    if (user > 0 && !is_valid_container_pid(user)) {
+      ds_warn("Container init PID %d still runs from %s with no monitor. "
+              "Stop it with: kill -KILL %d",
+              user, mpath, user);
+      (*unmanaged)++;
+    }
+    /* From the host a volatile init's root does not say which image it
+     * runs from, so while any unmanaged init runs no mount is touched. */
+    if (user > 0 || (mounted && *unmanaged))
+      continue;
+    int lock_fd = ds_container_lock_orphan(ent->d_name);
+    if (lock_fd < 0)
+      continue;
+
+    if (mounted) {
+      ds_warn("Found orphaned mount: %s, cleaning up...", mpath);
+      unmount_rootfs_img(mpath, 0);
+      (*orphaned_found)++;
+    } else {
+      rmdir(mpath);
+    }
+    ds_container_unlock(lock_fd);
+  }
+  closedir(md);
+}
+
 int scan_containers(void) {
   ds_log("Scanning system for untracked Droidspaces containers...");
 
@@ -119,59 +177,13 @@ int scan_containers(void) {
     closedir(d);
   }
 
-  /* 3. Scan for orphaned loop mounts in /mnt/Droidspaces */
+  /* 3. Scan for orphaned loop mounts in workspace Mnt/ and legacy
+   * /mnt/Droidspaces, removing the empty legacy directory if unused. */
   int orphaned_found = 0;
-  DIR *md = opendir(DS_IMG_MOUNT_ROOT_UNIVERSAL);
-  if (md) {
-    struct dirent *ent;
-    while ((ent = readdir(md)) != NULL) {
-      if (ent->d_name[0] == '.')
-        continue;
-
-      char mpath[PATH_MAX];
-      snprintf(mpath, sizeof(mpath), "%s/%s", DS_IMG_MOUNT_ROOT_UNIVERSAL,
-               ent->d_name);
-
-      /* The directory is named after its container. A live pidfile means the
-       * container is running: a monitor from a build before the lifecycle lock
-       * holds no lock at all, so the lock probe below alone would not protect
-       * it. Unmounted is not the same as orphaned either: a start mounts here
-       * before it writes the pidfile, and a restart keeps the mount while no
-       * instance is running. Both hold the lifecycle lock. */
-      char pf[PATH_MAX];
-      pid_t p;
-      if (resolve_pidfile_from_name(ent->d_name, pf, sizeof(pf)) == 0 &&
-          read_and_validate_pid(pf, &p) == 0)
-        continue;
-      /* An init still running from this image keeps it. One with neither
-       * monitor nor intermediate left is found only this way. */
-      int mounted = is_mountpoint(mpath);
-      pid_t user = mounted ? init_on_mount(mpath, pids, count) : 0;
-      if (user > 0 && !is_valid_container_pid(user)) {
-        ds_warn("Container init PID %d still runs from %s with no monitor. "
-                "Stop it with: kill -KILL %d",
-                user, mpath, user);
-        unmanaged++;
-      }
-      /* From the host a volatile init's root does not say which image it
-       * runs from, so while any unmanaged init runs no mount is touched. */
-      if (user > 0 || (mounted && unmanaged))
-        continue;
-      int lock_fd = ds_container_lock_orphan(ent->d_name);
-      if (lock_fd < 0)
-        continue;
-
-      if (mounted) {
-        ds_warn("Found orphaned mount: %s, cleaning up...", mpath);
-        unmount_rootfs_img(mpath, 0);
-        orphaned_found++;
-      } else {
-        rmdir(mpath);
-      }
-      ds_container_unlock(lock_fd);
-    }
-    closedir(md);
-  }
+  scan_mount_root(get_mnt_dir(), pids, count, &unmanaged, &orphaned_found);
+  scan_mount_root(DS_IMG_MOUNT_ROOT_UNIVERSAL, pids, count, &unmanaged,
+                  &orphaned_found);
+  rmdir(DS_IMG_MOUNT_ROOT_UNIVERSAL);
 
   free(pids);
 

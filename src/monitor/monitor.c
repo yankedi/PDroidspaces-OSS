@@ -39,6 +39,8 @@ void ds_monitor_run(struct ds_config *cfg, int sync_pipe_write) {
   /* Held until we exit. It tells the pidfile pruners in container/ that this
    * container's leftovers still have an owner, so they keep its pidfile. */
   ds_container_claim_supervision(cfg->container_name);
+  if (cfg->is_img_mount)
+    ds_container_claim_mount(cfg->container_name);
 
   /* Monitor Hardening
    * Ignore common termination signals to prevent Android's process manager
@@ -614,14 +616,27 @@ reboot_loop:;
   ds_net_stop_route_monitor();
   ds_dhcp_server_stop();
 
+  /* Release the command socket and, for image-backed containers mounted in our
+   * private mount namespace, release the ext4/btrfs mount and backing loop
+   * device BEFORE waiting on the lifecycle lock when this monitor will not
+   * reboot. During a restart, the caller holds lifecycle_fd across stop +
+   * start and waits for our .mount lock to ensure the image is never mounted
+   * concurrently twice. */
   {
     int is_internal_reboot =
         (WIFEXITED(status) && WEXITSTATUS(status) == DS_REBOOT_EXIT);
     int init_still_alive =
         (cfg->container_pid > 0 && cfg->ns_inode &&
          ds_get_pid_ns_inode(cfg->container_pid) == cfg->ns_inode);
-    if (!is_internal_reboot && !init_still_alive)
+    if (!is_internal_reboot && !init_still_alive) {
       ds_cmd_serve_stop();
+      if (cfg->is_img_mount && cfg->img_mount_point[0]) {
+        sync();
+        unmount_rootfs_img(cfg->img_mount_point, 1);
+        cfg->img_mount_point[0] = '\0';
+        ds_container_release_mount();
+      }
+    }
   }
 
   /* Our container is gone. Take the lifecycle lock, waiting for any command
@@ -742,6 +757,7 @@ reboot_loop:;
 monitor_cleanup_and_exit:
   ds_cmd_serve_stop();
   ds_container_unlock(lifecycle_fd);
+  ds_container_release_mount();
   ds_container_release_supervision();
   /* Capture any final console output, then close the background console log. */
   if (cfg->console_fwd[1] < 0 && cfg->console.master >= 0)

@@ -158,8 +158,22 @@ int start_rootfs_locked(struct ds_config *cfg, int *lock_fd, int reuse_mount) {
 
   has_side_effects = 1;
 
-  /* 2. Mount rootfs image if provided (using the resolved name) */
+  /* 2. Mount rootfs image if provided (using the resolved name).
+   * Isolate inside a private mount namespace with slave propagation before
+   * mounting so neither the ext4/btrfs loop mount nor its backing loop device
+   * propagates into host PID 1, Zygote, or other host processes. */
   if (cfg->rootfs_img_path[0] && !reuse_mount) {
+    ds_container_wait_mount(cfg->container_name, 5000);
+    if (unshare(CLONE_NEWNS) < 0) {
+      ds_error("Failed to unshare mount namespace for rootfs image: %s",
+               strerror(errno));
+      goto cleanup;
+    }
+    if (mount(NULL, "/", NULL, MS_REC | MS_SLAVE, NULL) < 0) {
+      ds_error("Failed to isolate mount propagation for rootfs image: %s",
+               strerror(errno));
+      goto cleanup;
+    }
     if (mount_rootfs_img(cfg->rootfs_img_path, cfg->rootfs_path,
                          sizeof(cfg->rootfs_path), cfg->container_name) < 0) {
       goto cleanup;
@@ -287,10 +301,10 @@ int start_rootfs_locked(struct ds_config *cfg, int *lock_fd, int reuse_mount) {
   /* 4. Parent-side PTY allocation (LXC Model) */
 
   /* Firmware path - hw_access mode only.
-   * By this point cfg->rootfs_path is fully resolved and the
-   * image is mounted if applicable.  firmware_path_add() internally checks
-   * that /lib/firmware exists in the rootfs before touching the sysfs node. */
-  if (cfg->hw_access) {
+   * For image-backed containers the rootfs lives in our private mount ns
+   * where host PID 1's kernel firmware loader cannot resolve it anyway, so
+   * skip modifying firmware_class/path for isolated image mounts. */
+  if (cfg->hw_access && !cfg->is_img_mount) {
     char fw_path[PATH_MAX + 16];
     snprintf(fw_path, sizeof(fw_path), "%s/lib/firmware", cfg->rootfs_path);
     firmware_path_add(fw_path);

@@ -27,14 +27,19 @@
 
 #define DS_EXT_MONITOR ".monitor"
 #define DS_EXT_HELPERS ".helpers"
+#define DS_EXT_MOUNT ".mount"
 
-/* Four is enough: a monitor holds at most supervision, helpers and, while it
- * acts on its container's exit, the lifecycle lock. The path is kept so that
- * release can unlink the file. */
+static int g_supervision_fd = -1;
+static int g_mount_fd = -1;
+
+/* Five is enough: a monitor holds at most supervision, mount, helpers and,
+ * while it acts on its container's exit, the lifecycle lock. The path is kept
+ * so that release can unlink the file. */
 static struct held_lock {
   int fd;
   char path[PATH_MAX];
-} g_held_locks[4] = {{-1, ""}, {-1, ""}, {-1, ""}, {-1, ""}};
+} g_held_locks[5] = {
+    {-1, ""}, {-1, ""}, {-1, ""}, {-1, ""}, {-1, ""}};
 
 #define N_HELD_LOCKS (sizeof(g_held_locks) / sizeof(g_held_locks[0]))
 
@@ -56,6 +61,8 @@ static void drop_inherited_locks(void) {
       close(g_held_locks[i].fd);
     g_held_locks[i].fd = -1;
   }
+  g_supervision_fd = -1;
+  g_mount_fd = -1;
 }
 
 /* Build <pids>/<safe_name><ext> with defensive truncation.
@@ -175,8 +182,6 @@ void ds_container_unlock(int fd) {
 }
 
 /* Called once by a monitor, which then holds it until it exits. */
-static int g_supervision_fd = -1;
-
 void ds_container_claim_supervision(const char *name) {
   char path[PATH_MAX];
   if (get_lock_path(name, DS_EXT_MONITOR, path, sizeof(path)) == 0)
@@ -190,6 +195,22 @@ void ds_container_release_supervision(void) {
   if (g_supervision_fd >= 0)
     unlock_file(g_supervision_fd);
   g_supervision_fd = -1;
+}
+
+/* Held exclusively by the monitor for an image-backed container while its
+ * private rootfs.img mount stays live, preventing concurrent double-mount
+ * across stop/restart transitions. */
+void ds_container_claim_mount(const char *name) {
+  char path[PATH_MAX];
+  if (g_mount_fd < 0 &&
+      get_lock_path(name, DS_EXT_MOUNT, path, sizeof(path)) == 0)
+    g_mount_fd = lock_file(path, LOCK_EX | LOCK_NB);
+}
+
+void ds_container_release_mount(void) {
+  if (g_mount_fd >= 0)
+    unlock_file(g_mount_fd);
+  g_mount_fd = -1;
 }
 
 /* Take and release a lock that only a monitor ever holds. Returns 0 when it
@@ -215,6 +236,7 @@ static int probe_free(const char *name, const char *ext) {
  * holds it shared, so this is a no-op while one exists. */
 void ds_container_prune_supervision(const char *name) {
   probe_free(name, DS_EXT_MONITOR);
+  probe_free(name, DS_EXT_MOUNT);
 }
 
 /* Held by the monitor for exactly the life of its route monitor thread. That
@@ -248,6 +270,20 @@ void ds_container_wait_helpers(const char *name, int timeout_ms) {
   }
 }
 
+void ds_container_wait_mount(const char *name, int timeout_ms) {
+  for (int waited = 0;; waited += 20) {
+    if (probe_free(name, DS_EXT_MOUNT) == 0)
+      return;
+    if (waited >= timeout_ms) {
+      ds_warn("Could not confirm that the monitor for '%s' released its "
+              "image mount - proceeding",
+              name);
+      return;
+    }
+    usleep(20000);
+  }
+}
+
 /* For the pruners: take the lifecycle lock only if nobody is in the middle of
  * a transition AND no monitor is alive for this name. A live monitor cleans
  * up after its own container, and deleting its pidfile first would make it
@@ -263,10 +299,11 @@ int ds_container_lock_orphan(const char *name) {
     ds_container_unlock(fd);
     return -1;
   }
-  /* No monitor, so nobody holds the helpers lock either: a monitor killed
-   * with -9 while its route monitor ran leaves the file, and only a stop
-   * would otherwise ever look at it. */
+  /* No monitor, so nobody holds the helpers or mount lock either: a monitor
+   * killed with -9 leaves the lock files, and only a stop would otherwise ever
+   * look at them. */
   probe_free(name, DS_EXT_HELPERS);
+  probe_free(name, DS_EXT_MOUNT);
   return fd;
 }
 

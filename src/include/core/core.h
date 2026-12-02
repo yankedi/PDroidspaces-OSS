@@ -81,6 +81,7 @@ const char *get_pids_dir(void);
 const char *get_net_dir(void);
 const char *get_logs_dir(void);
 const char *get_sock_dir(void);
+const char *get_mnt_dir(void);
 int ensure_workspace(void);
 
 /* platform.c */

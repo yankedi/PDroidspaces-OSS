@@ -96,6 +96,7 @@
 #define DS_WORKSPACE_LINUX "/var/lib/Droidspaces"
 #define DS_CONTAINERS_DIR "Containers"
 #define DS_PIDS_SUBDIR "Pids"
+#define DS_MNT_SUBDIR "Mnt"
 #define DS_IMG_MOUNT_ROOT_UNIVERSAL "/mnt/Droidspaces"
 #define DS_BIND_INITIAL_CAP 4
 #define DS_DEFAULT_INIT "/sbin/init"

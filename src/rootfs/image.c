@@ -14,25 +14,40 @@ static int get_backing_dev(const char *mnt, char *dev_out, size_t dev_size);
 
 /* Where a container's image is mounted, if it is mounted at all. The path is a
  * function of the name alone, so nothing has to record it: a stop, a restart or
- * a scan asks is_mountpoint() on it. */
+ * a scan asks is_mountpoint() on it. Kept under <workspace>/Mnt rather than
+ * /mnt so host apps never see a dedicated Droidspaces directory. */
 int ds_img_mount_point(const char *name, char *buf, size_t size) {
   /* An empty or dotted name would resolve to the mount root itself, which
    * cleanup then force-detaches. */
   if (!validate_container_name(name))
     return -1;
+  const char *mnt_root = get_mnt_dir();
+  if (!mnt_root || !mnt_root[0])
+    return -1;
   char safe_name[256];
+  char tmp[PATH_MAX + 300];
   sanitize_container_name(name, safe_name, sizeof(safe_name));
-  int r = snprintf(buf, size, "%s/%s", DS_IMG_MOUNT_ROOT_UNIVERSAL, safe_name);
-  return (r > 0 && (size_t)r < size) ? 0 : -1;
+  int r = snprintf(tmp, sizeof(tmp), "%s/%s", mnt_root, safe_name);
+  if (r <= 0 || (size_t)r >= size)
+    return -1;
+  memcpy(buf, tmp, (size_t)r + 1);
+  return 0;
 }
 
-/* Find available mount point in /mnt/Droidspaces/ using container name.
+/* Find available mount point in <workspace>/Mnt/ using container name.
  * If a mount point already exists for this name but is not associated
  * with an active container (stale), it will be cleaned up. */
 static int find_available_mountpoint(const char *name, char *mount_path,
                                      size_t size) {
+  ensure_workspace();
+  const char *mnt_root = get_mnt_dir();
+  if (!mnt_root || !mnt_root[0])
+    return -1;
   /* Create base directory if it doesn't exist */
-  mkdir(DS_IMG_MOUNT_ROOT_UNIVERSAL, 0755);
+  mkdir_p(mnt_root, is_android() ? 0700 : 0755);
+  if (is_android() && chmod(mnt_root, 0700) < 0) {
+    /* ignore */
+  }
 
   if (ds_img_mount_point(name, mount_path, size) < 0)
     return -1;
