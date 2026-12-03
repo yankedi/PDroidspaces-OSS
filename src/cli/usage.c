@@ -15,11 +15,12 @@ void print_ds_banner(void) {
 
 void print_usage(void) {
   printf(C_BOLD
-         "%s v%s - High-performance Container Runtime for Android/Linux" C_RESET
+         "%s v%s - Privacy-hardened Container Runtime for Android/Linux" C_RESET
          "\n",
          DS_PROJECT_NAME, DS_VERSION);
   printf("by " C_CYAN "%s" C_RESET "\n", DS_AUTHOR);
   printf("\n" C_BLUE "%s" C_RESET "\n", DS_REPO);
+  printf(C_DIM "Upstream: %s" C_RESET "\n", DS_UPSTREAM_REPO);
   /* __DATE__ space-pads single-digit days ("Nov  3 2026"), skip the pad */
   printf(C_DIM "Built on: %.4s%s %s" C_RESET "\n\n", __DATE__,
          __DATE__ + 4 + (__DATE__[4] == ' '), __TIME__);

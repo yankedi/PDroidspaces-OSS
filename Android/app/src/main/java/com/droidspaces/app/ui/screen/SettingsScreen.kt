@@ -32,7 +32,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import android.content.Intent
 import android.net.Uri
 import com.droidspaces.app.ui.component.DsDialog
@@ -478,15 +477,19 @@ private fun AboutDialog(onDismiss: () -> Unit) {
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
             ) {
                 Column {
+                    LinkRow("https://github.com/yankedi", context.getString(R.string.developer_yankedi), context.getString(R.string.developer_yankedi_role)) {
+                        Icon(Icons.Default.Person, contentDescription = null, modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    GroupDivider()
+                    LinkRow("https://github.com/yankedi/PDroidspaces-OSS", context.getString(R.string.source_code)) {
+                        Icon(Icons.Default.Code, contentDescription = null, modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
+                    }
+                    GroupDivider()
                     LinkRow("https://github.com/ravindu644", context.getString(R.string.developer_ravindu644), context.getString(R.string.developer_ravindu644_role)) {
                         Icon(Icons.Default.Person, contentDescription = null, modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     GroupDivider()
-                    LinkRow("https://t.me/Droidspaces", context.getString(R.string.telegram_channel)) {
-                        Icon(painterResource(R.drawable.ic_telegram), contentDescription = null, modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
-                    }
-                    GroupDivider()
-                    LinkRow("https://github.com/ravindu644/Droidspaces-OSS", context.getString(R.string.source_code)) {
+                    LinkRow("https://github.com/ravindu644/Droidspaces-OSS", context.getString(R.string.upstream_project), context.getString(R.string.upstream_project_subtitle)) {
                         Icon(Icons.Default.Code, contentDescription = null, modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
                     }
                 }

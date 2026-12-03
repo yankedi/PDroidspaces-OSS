@@ -123,7 +123,8 @@ static void print_page(int page, const char *bin) {
     p_printf("\n");
     p_printf("CLI BASICS & ARGUMENT FLEXIBILITY\n");
     p_printf("---------------------------------\n\n");
-    p_printf("Droidspaces features a robust multi-pass argument parser.\n");
+    p_printf(DS_PROJECT_NAME
+             " features a robust multi-pass argument parser.\n");
     p_printf("You can combine arguments like a \"salad\":\n\n");
 
     p_printf("%sInterchangeable Flags:%s\n", bold, reset);

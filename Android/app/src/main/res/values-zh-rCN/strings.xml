@@ -18,7 +18,7 @@
     <string name="terminal">终端</string>
     <string name="open">打开</string>
     <string name="loading">加载中…</string>
-    <string name="app_name" translatable="false">Droidspaces</string>
+    <string name="app_name" translatable="false">PDroidspaces</string>
     <string name="check_root_access">检查 Root 权限</string>
     <string name="backend_not_installed">后端：未安装</string>
     <string name="language">语言</string>
@@ -27,7 +27,7 @@
     <string name="clear_logs">清除日志</string>
     <string name="restart_service">重启服务</string>
     <string name="about_section">关于</string>
-    <string name="about_droidspaces">关于 Droidspaces</string>
+    <string name="about_droidspaces">关于 PDroidspaces</string>
     <string name="developer_ravindu644" translatable="false">ravindu644</string>
     <string name="telegram_channel">Telegram 频道</string>
     <string name="github">GitHub</string>
@@ -52,7 +52,7 @@
     <string name="backend_update_available">后端：可升级</string>
     <string name="backend_corrupted">后端：已损坏</string>
     <string name="root_unavailable">Root 权限不可用。</string>
-    <string name="grant_root_message">请授予 Root 权限以继续使用 Droidspaces！</string>
+    <string name="grant_root_message">请授予 Root 权限以继续使用 PDroidspaces！</string>
     <string name="update_available_message">有可用的后端更新，点击此处更新</string>
     <string name="backend_section">后端</string>
     <string name="reinstall_backend">重新安装后端</string>
@@ -71,8 +71,8 @@
     <string name="dynamic_color">使用系统默认配色方案</string>
     <string name="dynamic_color_description">使用 Android 12+ 莫奈主题（Material You）</string>
     <string name="daemon_mode">守护进程模式</string>
-    <string name="daemon_mode_description">将 Droidspaces 作为持久的系统级守护进程运行，以绕过来自 Magisk/APatch、GrapheneOS 等的 seccomp 限制。这允许通过从用户空间获取并运行命令来实现高权限操作（重启后生效）。</string>
-    <string name="about_description">适用于 Android 的 LXC 风格容器管理器</string>
+    <string name="daemon_mode_description">将 PDroidspaces 作为持久的系统级守护进程运行，以绕过来自 Magisk/APatch、GrapheneOS 等的 seccomp 限制。这允许通过从用户空间获取并运行命令来实现高权限操作（重启后生效）。</string>
+    <string name="about_description">基于 Droidspaces 的隐私加固版 Android LXC 风格容器管理器</string>
     <string name="developers">开发者</string>
     <string name="contributors">贡献者</string>
     <string name="source_code">源代码</string>
@@ -112,7 +112,10 @@
     <string name="reinstall_backend_description">重新安装二进制文件和启动模块</string>
     <string name="copy">复制</string>
     <string name="unknown">未知</string>
-    <string name="developer_ravindu644_role">维护者</string>
+    <string name="developer_yankedi_role">分支维护者（PDroidspaces）</string>
+    <string name="developer_ravindu644_role">原作者（Droidspaces）</string>
+    <string name="upstream_project">上游项目：Droidspaces-OSS</string>
+    <string name="upstream_project_subtitle">由 ravindu644 及原项目组开发</string>
     <string name="start">启动</string>
     <string name="stop">停止</string>
     <string name="restart">重新启动</string>
@@ -147,13 +150,13 @@
     <string name="static_ip_description">为此容器设置一个 172.28.x.x 子网内的静态 IPv4 地址。留空以在首次启动时自动分配。</string>
     <string name="storage_configuration">存储配置</string>
     <string name="migrate_dialog_message">将“%1$s”迁移至稀疏镜像会创建一个专用的 ext4 文件系统。操作中断将导致数据损坏，请务必备份您的数据。</string>
-    <string name="help_card_title">首次使用 Droidspaces？</string>
+    <string name="help_card_title">首次使用 PDroidspaces？</string>
     <string name="use_sparse_image">使用稀疏镜像</string>
     <string name="error_container_name_invalid">容器名称只能包含字母、数字、连字符“-”、下划线“_”、点“.”和空格</string>
     <string name="migrate_dialog_title">迁移至稀疏镜像</string>
     <string name="sparse_images_description">稀疏镜像会创建一个专用的 ext4 文件系统镜像文件，并将其作为 loop 设备挂载，从而提供更好的隔离性和兼容性。</string>
     <string name="open_terminal">打开终端</string>
-    <string name="requirements_for_droidspaces">Droidspaces 运行要求</string>
+    <string name="requirements_for_droidspaces">PDroidspaces 运行要求</string>
     <string name="resize_sparse_image">调整稀疏镜像容量</string>
     <string name="select_user_to_enter">选择以该用户身份进入容器：</string>
     <string name="sparse_images_recommended">建议在加密存储、F2FS /data 分区或其他可能与直接目录挂载存在兼容性问题的文件系统上运行容器时，使用稀疏镜像。</string>
@@ -162,7 +165,7 @@
     <string name="container_name_placeholder" translatable="false">my-container</string>
     <string name="reboot_recommended">建议重启以应用 SELinux 策略并在开机时启动守护进程。</string>
     <string name="check_requirements">检查要求</string>
-    <string name="notification_permission_rationale">Droidspaces 需要显示一个常驻通知，以保持您的终端会话在后台运行。否则，Android 系统（尤其是三星设备）可能会意外终止终端服务。</string>
+    <string name="notification_permission_rationale">PDroidspaces 需要显示一个常驻通知，以保持您的终端会话在后台运行。否则，Android 系统（尤其是三星设备）可能会意外终止终端服务。</string>
     <string name="invalid_number">无效的数字</string>
     <string name="maximum_size_512gb">最大容量为 512 GB</string>
     <string name="error_hostname_invalid">主机名只能包含字母、数字和连字符“-”</string>
@@ -173,7 +176,7 @@
     <string name="size_gb">容量（GB）</string>
     <string name="options_label">选项：%1$s</string>
     <string name="requirements_check_completed_with_errors">运行要求检查已完成，存在错误</string>
-    <string name="help_card_url" translatable="false">https://github.com/ravindu644/Droidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
+    <string name="help_card_url" translatable="false">https://github.com/yankedi/PDroidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
     <string name="logs_title">日志：%1$s</string>
     <string name="systemd">Systemd</string>
     <string name="image_size">镜像大小</string>
@@ -210,7 +213,7 @@
     <string name="container_setup">容器设置</string>
     <string name="no_local_users_found">未找到本地用户</string>
     <string name="container_path_placeholder">例如：/mnt/sdcard</string>
-    <string name="installing_droidspaces">正在安装 Droidspaces</string>
+    <string name="installing_droidspaces">正在安装 PDroidspaces</string>
     <string name="backend_not_available">后端不可用</string>
     <string name="no_enabled_services">没有已启用的服务</string>
     <string name="copy_login">复制登录命令</string>
@@ -221,7 +224,7 @@
     <string name="directory_label">目录</string>
     <string name="enabled_legend">已启用</string>
     <string name="available_users">可用用户</string>
-    <string name="backend_installed_success">Droidspaces 后端安装成功</string>
+    <string name="backend_installed_success">PDroidspaces 后端安装成功</string>
     <string name="hardware_access">硬件访问</string>
     <string name="start_container_first">请先启动容器以便在此处查看</string>
     <string name="container_name_label">容器名称 *</string>
@@ -243,7 +246,7 @@
     <string name="disable_service">禁用</string>
     <string name="root_access_not_available_description">由于无法获取 Root 权限，此页面已被禁用</string>
     <string name="dns_servers_placeholder">例如：1.1.1.1,8.8.8.8（可选）</string>
-    <string name="backend_not_available_description">Droidspaces 后端未安装或已损坏。请先安装。</string>
+    <string name="backend_not_available_description">PDroidspaces 后端未安装或已损坏。请先安装。</string>
     <string name="enable_service">启用</string>
     <string name="android_version">Android 版本</string>
     <string name="operation_failed_title">操作失败</string>
@@ -289,7 +292,7 @@
     <string name="actioning_service" translatable="false">%1$sing %2$s...</string>
     <string name="error_unknown">错误：%1$s</string>
     <string name="options">选项</string>
-    <string name="symlink_integration">将 Droidspaces 集成到系统路径中</string>
+    <string name="symlink_integration">将 PDroidspaces 集成到系统路径中</string>
     <string name="symlink_integration_description">在 /system/bin 创建软链接，以便在 Android root shell 中访问 Droidspaces 命令。警告：如果您的挂载机制为 OverlayFS 元模块，启用此项将导致无限重启！仅当您使用基于 Magic Mount 的挂载系统或基于内核的 nomount 挂载系统时才可启用此选项（重启后生效）</string>
     <string name="gpu_access">GPU 访问</string>
     <string name="gpu_access_description">将GPU节点镜像到隔离的 /dev（非完整硬件直通）</string>
@@ -371,7 +374,7 @@
     <string name="custom_init_hint">留空则使用默认值（/sbin/init）</string>
     <string name="custom_init_error_absolute">路径必须是以 / 开头的绝对路径</string>
     <string name="custom_init_option">自定义 init</string>
-    <string name="notification_title">Droidspaces 终端</string>
+    <string name="notification_title">PDroidspaces 终端</string>
     <string name="notification_wakelock_on">唤醒锁定：开</string>
     <string name="notification_wakelock_off">唤醒锁定：关</string>
     <string name="notification_channel_name">终端会话</string>
@@ -384,7 +387,7 @@
     <string name="repo_cancel">取消</string>
     <string name="repo_install">安装</string>
     <string name="repo_retry">重试</string>
-    <string name="repo_notification_description">下载 Droidspaces 根文件系统</string>
+    <string name="repo_notification_description">下载 PDroidspaces 根文件系统</string>
     <string name="repo_error_no_assets">最新发布版中未找到根文件系统压缩包</string>
     <string name="repo_dl_error_unknown">未知错误</string>
     <string name="repo_dl_error_file_error">文件系统错误</string>
@@ -535,9 +538,9 @@
     <string name="check_app_updates">检查应用更新</string>
     <string name="check_app_updates_description">打开应用时检查 Github 上最新的正式版</string>
     <string name="welcome_headline">在手机上运行真正的 Linux 发行版</string>
-    <string name="welcome_body">Droidspaces 使用你设备自己的内核运行完整的 Linux 发行版。不是模拟器和虚拟机。</string>
+    <string name="welcome_body">PDroidspaces 使用你设备自己的内核运行完整的 Linux 发行版。不是模拟器和虚拟机。</string>
     <string name="next">下一步</string>
-    <string name="root_access_body">Droidspaces 需要 Root 权限来创建容器。你的 Root 管理器将询问您是否同意。</string>
+    <string name="root_access_body">PDroidspaces 需要 Root 权限来创建容器。你的 Root 管理器将询问您是否同意。</string>
     <string name="disable_ipv6_description_isolated">在该容器中关闭IPv6。</string>
     <string name="page_counter">%1$d / %2$d</string>
     <string name="root_access_title">Root 权限</string>
@@ -600,7 +603,7 @@
     <string name="macvlan_mode_vepa">VEPA</string>
     <string name="macvlan_mode_passthru">穿透</string>
     <string name="env_placeholder">KEY=VALUE，一行一个，以 # 开头的行会被忽略。</string>
-    <string name="backend_installed_unsupported_kernel">Droidspaces 后端已成功安装，但当前内核不支持 Droidspaces。</string>
+    <string name="backend_installed_unsupported_kernel">PDroidspaces 后端已成功安装，但当前内核不支持 PDroidspaces。</string>
     <string name="ram_used_label">%1$s (%2$.1f%%)</string>
     <string name="ram_used_of_limit_label">%1$s / %2$s (%3$.0f%%)</string>
     <string name="fetching_logs">正在获取日志…</string>
@@ -610,8 +613,8 @@
     <string name="journal_line_count_title">行数</string>
     <string name="journal_line_count_label">行</string>
     <string name="kernel_unsupported">内核不支持</string>
-    <string name="kernel_unsupported_description">此页面已禁用，因为当前内核缺少 Droidspaces 所需的功能</string>
-    <string name="kernel_unsupported_message">点击以了解如何为 Droidspaces 配置内核。</string>
+    <string name="kernel_unsupported_description">此页面已禁用，因为当前内核缺少 PDroidspaces 所需的功能</string>
+    <string name="kernel_unsupported_message">点击以了解如何为 PDroidspaces 配置内核。</string>
     <string name="add_container">新建容器</string>
     <string name="install_from_file">从文件安装</string>
     <string name="fab_menu_expanded">已展开</string>
@@ -622,11 +625,11 @@
     <string name="repo_dl_complete">下载完成，点击安装</string>
     <string name="repo_storage_permission_title">存储权限</string>
     <string name="repo_storage_permission_rationale">根文件系统压缩包会保存到您的“下载”文件夹中；在此 Android 版本上，这需要存储访问权限。若无此权限，下载将无法开始。</string>
-    <string name="repo_notification_permission_rationale">Droidspaces 会显示下载进度、“取消”按钮以及一条通知；下载完成后，您可以点击该通知进行安装。即便不显示这些内容，下载过程仍会继续进行。</string>
+    <string name="repo_notification_permission_rationale">PDroidspaces 会显示下载进度、“取消”按钮以及一条通知；下载完成后，您可以点击该通知进行安装。即便不显示这些内容，下载过程仍会继续进行。</string>
     <string name="experimental_section">实验性</string>
     <string name="treat_as_64bit">使用 64 位后端</string>
     <string name="treat_as_64bit_description">您的操作系统是 32 位的，但内核是 64 位的。请安装 64 位后端，并改为列出 64 位根文件系统。</string>
-    <string name="app_update_message">Droidspaces %1$s 已就绪。点击前往 GitHub 上的发布页。</string>
+    <string name="app_update_message">PDroidspaces %1$s 已就绪。点击前往 GitHub 上的发布页。</string>
     <plurals name="upstream_count">
         <item quantity="other">%1$d 个上游</item>
     </plurals>

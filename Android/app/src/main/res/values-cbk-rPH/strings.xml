@@ -44,11 +44,10 @@
     <string name="dynamic_color">Usa el Default Color Palette del System</string>
     <string name="dynamic_color_description">Usa el Android 12+ Monet theming (Material You)</string>
     <string name="about_section">Acerca de</string>
-    <string name="about_droidspaces">Acerca de Droidspaces</string>
+    <string name="about_droidspaces">Acerca de PDroidspaces</string>
     <string name="about_description">LXC-Style container manager para na Android</string>
     <string name="developers">(Maga) Developer</string>
     <string name="developer_ravindu644" translatable="false">ravindu644</string>
-    <string name="developer_ravindu644_role">Backend, UI</string>
     <string name="telegram_channel">Telegram Channel</string>
     <string name="contributors">Maga Contributor</string>
     <string name="github">GitHub</string>

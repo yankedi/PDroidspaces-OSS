@@ -176,7 +176,7 @@ find-cc = $(shell \
 all: help
 
 help:
-	@echo "Droidspaces v$(VERSION) Build System"
+	@echo "PDroidspaces v$(VERSION) Build System"
 	@echo ""
 	@echo "Build (static, musl):"
 	@echo "  make native    - Build for this machine's architecture"

@@ -108,7 +108,7 @@ fun RequirementsScreen(
                 // Termux Requirements Section
                 ExpandableKernelRequirementsSection(
                     title = context.getString(R.string.termux_requirements),
-                    code = "# Run this command inside Termux to install dependencies needed for Termux:X11, VirGL and PulseAudio\n\ncurl -fsSL https://github.com/ravindu644/Droidspaces-OSS/raw/refs/heads/dev/scripts/setup-termux.sh | bash",
+                    code = "# Run this command inside Termux to install dependencies needed for Termux:X11, VirGL and PulseAudio\n\ncurl -fsSL https://github.com/yankedi/PDroidspaces-OSS/raw/refs/heads/main/scripts/setup-termux.sh | bash",
                     guideUrl = null,
                     snackbarHostState = snackbarHostState
                 )
@@ -213,7 +213,7 @@ CONFIG_ANDROID_PARANOID_NETWORK=n
 
 # Fix for docker unsafe procfs error
 CONFIG_USER_NS=y""",
-                    guideUrl = "https://github.com/ravindu644/Droidspaces-OSS/blob/main/Documentation/Kernel-Configuration.md#non-gki",
+                    guideUrl = "https://github.com/yankedi/PDroidspaces-OSS/blob/main/Documentation/Kernel-Configuration.md#non-gki",
                     snackbarHostState = snackbarHostState
                 )
 
@@ -224,7 +224,7 @@ CONFIG_USER_NS=y""",
 # Copyright (C) 2026 ravindu644 <droidcasts@protonmail.com>
 
 # NOTE: enabling these configs are not enough, additional kernel patches needed for GKI.
-# Guide: https://github.com/ravindu644/Droidspaces-OSS/blob/main/Documentation/Kernel-Configuration.md#configuring-gki-kernels
+# Guide: https://github.com/yankedi/PDroidspaces-OSS/blob/main/Documentation/Kernel-Configuration.md#configuring-gki-kernels
 
 # IPC
 CONFIG_SYSVIPC=y
@@ -275,7 +275,7 @@ CONFIG_TMPFS_XATTR=y
 # with the new boot.img, all at once.
 # CONFIG_CFS_BANDWIDTH=y
 # CONFIG_CGROUP_PIDS=y""",
-                    guideUrl = "https://github.com/ravindu644/Droidspaces-OSS/blob/main/Documentation/Kernel-Configuration.md#configuring-gki-kernels",
+                    guideUrl = "https://github.com/yankedi/PDroidspaces-OSS/blob/main/Documentation/Kernel-Configuration.md#configuring-gki-kernels",
                     snackbarHostState = snackbarHostState
                 )
 

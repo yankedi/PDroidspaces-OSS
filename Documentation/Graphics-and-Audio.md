@@ -19,7 +19,7 @@ On Android, Droidspaces starts the Termux:X11 display server, the VirGL server a
 2. In Termux, run the setup script. It installs Termux:X11, VirGL and PulseAudio into Termux and patches PulseAudio's configuration for Android's audio stack:
 
    ```bash
-   curl -fsSL https://github.com/ravindu644/Droidspaces-OSS/raw/refs/heads/dev/scripts/setup-termux.sh | bash
+   curl -fsSL https://github.com/yankedi/PDroidspaces-OSS/raw/refs/heads/main/scripts/setup-termux.sh | bash
    ```
 
 That is all. You do not start anything in Termux yourself afterwards.

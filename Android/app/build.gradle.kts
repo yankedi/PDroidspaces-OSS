@@ -33,7 +33,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.droidspaces.app"
+        applicationId = "com.pdroidspaces.app"
         minSdk = 26
         targetSdk = 34
         versionCode = dsVersionCodeVal

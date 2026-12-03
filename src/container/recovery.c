@@ -129,7 +129,7 @@ static void scan_mount_root(const char *root_dir, const pid_t *pids,
 }
 
 int scan_containers(void) {
-  ds_log("Scanning system for untracked Droidspaces containers...");
+  ds_log("Scanning system for untracked " DS_PROJECT_NAME " containers...");
 
   pid_t *pids;
   size_t count;

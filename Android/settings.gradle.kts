@@ -15,6 +15,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Droidspaces"
+rootProject.name = "PDroidspaces"
 include(":app")
 

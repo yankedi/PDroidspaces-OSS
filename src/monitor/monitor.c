@@ -683,7 +683,7 @@ reboot_loop:;
   /* Reboot detection (internal reboot) */
   if (WIFEXITED(status) && WEXITSTATUS(status) == DS_REBOOT_EXIT) {
     if (cfg->foreground) {
-      printf("\n" C_WHITE "Droidspaces v%s : Container " C_GREEN
+      printf("\n" C_WHITE DS_PROJECT_NAME " v%s : Container " C_GREEN
              "%s" C_RESET C_WHITE " is now Rebooting...." C_RESET "\n",
              DS_VERSION, cfg->container_name);
       fflush(stdout);

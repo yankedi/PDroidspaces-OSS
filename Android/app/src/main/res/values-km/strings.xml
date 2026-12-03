@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Droidspaces</string>
+    <string name="app_name" translatable="false">PDroidspaces</string>
     <string name="get_started">ចាប់ផ្តើម</string>
     <string name="checking_root">កំពុងពិនិត្យសិទ្ធិ Root...</string>
     <string name="root_denied">សិទ្ធិ Root ត្រូវបានបដិសេធ</string>
@@ -43,7 +43,6 @@
     <string name="amoled_mode">ទម្រង់ AMOLED</string>
     <string name="about_description">កម្មវិធីគ្រប់គ្រង Container បែប LXC សម្រាប់ Android</string>
     <string name="amoled_mode_description">ប្រើប្រាស់ផ្ទៃខាងក្រោយពណ៌ខ្មៅសុទ្ធ សម្រាប់អេក្រង់ OLED</string>
-    <string name="developer_ravindu644_role">អ្នកថែទាំ</string>
     <string name="dynamic_color_description">ប្រើប្រាស់រចនាប័ទ្ម Monet របស់ Android 12+ (Material You)</string>
     <string name="daemon_mode">ទម្រង់ Daemon</string>
     <string name="bug_report_title">របាយការណ៍កំហុស</string>
@@ -72,7 +71,7 @@
     <string name="telegram_channel">ឆានែលតេលេក្រាម</string>
     <string name="generate_bug_report">បង្កើតរបាយការណ៍កំហុស</string>
     <string name="stopping_container">កំពុងបញ្ឈប់ Container...</string>
-    <string name="about_droidspaces">អំពីកម្មវិធី DroidSpaces</string>
+    <string name="about_droidspaces">អំពីកម្មវិធី PDroidspaces</string>
     <string name="developers">អ្នកអភិវឌ្ឍន៍កម្មវិធី</string>
     <string name="developer_ravindu644" translatable="false">ravindu644</string>
     <string name="backend_attention_required">ផ្នែកខាងក្រោយ៖ ត្រូវការចំណាត់ការ</string>
@@ -329,7 +328,7 @@
     <string name="select_user_to_enter">ជ្រើសរើសគណនីអ្នកប្រើប្រាស់ដើម្បីចូលទៅក្នុងកុងតឺន័រ៖</string>
     <string name="notification_permission_title">ការអនុញ្ញាតការជូនដំណឹង</string>
     <string name="notification_permission_rationale">Droidspaces ចាំបាច់ត្រូវបង្ហាញការជូនដំណឹងជាប្រចាំ ដើម្បីរក្សាដំណើរការវគ្គ Terminal របស់អ្នកឱ្យរត់នៅផ្ទៃខាងក្រោយ។ បើគ្មានការអនុញ្ញាតនេះទេ ប្រព័ន្ធ Android (ជាពិសេសនៅលើឧបករណ៍ Samsung) អាចនឹងបិទសេវាកម្ម Terminal ដោយមិនបានរំពឹងទុក។</string>
-    <string name="notification_title">Droidspaces Terminal</string>
+    <string name="notification_title">PDroidspaces Terminal</string>
     <string name="notification_action_exit">ចាកចេញ</string>
     <string name="notification_wakelock_on">ទប់ស្កាត់ការរលត់អេក្រង់ (Wake lock)៖ បើក</string>
     <string name="notification_wakelock_off">ទប់ស្កាត់ការរលត់អេក្រង់ (Wake lock)៖ បិទ</string>
@@ -348,7 +347,7 @@
     <string name="starting_resizing">កំពុងចាប់ផ្តើមដំណើរការប្តូរទំហំ...</string>
     <string name="help_card_title">ទើបតែប្រើប្រាស់ Droidspaces មែនទេ?</string>
     <string name="help_card_message">ចុចទីនេះ ដើម្បីស្វែងយល់ពីរបៀបដំឡើងកុងតឺន័រ Linux ដំបូងរបស់អ្នក!</string>
-    <string name="help_card_url" translatable="false">https://github.com/ravindu644/Droidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
+    <string name="help_card_url" translatable="false">https://github.com/yankedi/PDroidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
     <string name="privileged_mode">របៀប Privileged</string>
     <string name="privileged_nomask_desc">បិទ Jail Masks ដើម្បីអនុញ្ញាតឱ្យមានសិទ្ធិកែប្រែ (Write Access) ទៅលើ /proc និង /sys។ សម្គាល់៖ /sys នៅតែរក្សាស្ថានភាពសម្រាប់តែអានប៉ុណ្ណោះ (Read-only) លុះត្រាតែមុខងារចូលប្រើប្រាស់ Hardware ត្រូវបានបើកដំណើរការផងដែរ។</string>
     <string name="privileged_nocaps_desc">មិនលុបបំបាត់សមត្ថភាព Linux ណាមួយឡើយ (ទទួលបានអំណាច root ពេញលេញ)។</string>

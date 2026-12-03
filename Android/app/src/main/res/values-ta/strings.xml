@@ -14,7 +14,6 @@
     <string name="about_description">ஆண்ட்ராய்டு க்கான LXC-பாணி கொள்கலன் மேலாளர்</string>
     <string name="amoled_mode_description">OLED காட்சிகளுக்கான தூய கருப்பு பின்னணி</string>
     <string name="review_configuration">மதிப்பாய்வு கட்டமைப்பு</string>
-    <string name="developer_ravindu644_role">பராமரிப்பாளர்</string>
     <string name="save_changes">மாற்றங்களைச் சேமிக்கவும்</string>
     <string name="migrate_dialog_message">\"%1$s\" ஐ ஒரு சிறிய படத்திற்கு மாற்றுவது ஒரு பிரத்யேக ext4 கோப்பு முறைமையை உருவாக்கும். இந்த செயல்பாடு குறுக்கிடப்பட்டால் அழிவுகரமானது. உங்கள் தரவை காப்புப் பிரதி எடுக்கவும்.</string>
     <string name="help_card_title">Droidspacesக்கு புதியதா?</string>
@@ -384,7 +383,7 @@
     <string name="hostname_hint">காலியாக இருந்தால், கொள்கலன் பெயரை ஓச்ட்பெயராகப் பயன்படுத்தும்</string>
     <string name="not_configured">கட்டமைக்கப்படவில்லை</string>
     <string name="failed_to_update_config">உள்ளமைவைப் புதுப்பிக்க முடியவில்லை</string>
-    <string name="about_droidspaces">Droidspaces பற்றி</string>
+    <string name="about_droidspaces">PDroidspaces பற்றி</string>
     <string name="disk_usage">வட்டு பயன்பாடு</string>
     <string name="installing_container">கொள்கலனை நிறுவுதல்</string>
     <string name="repo_add_custom">தனிப்பயன் களஞ்சியத்தைச் சேர்க்கவும்</string>
@@ -425,7 +424,7 @@
     <string name="error_unknown">பிழை: %1$s</string>
     <string name="terminal_card_desc">இந்த கொள்கலனுக்குள் ஒரு ஊடாடும் செல்லைத் திறக்கவும்</string>
     <string name="cat_advanced">மேம்பட்ட விருப்பங்கள்</string>
-    <string name="notification_title">Droidspaces டெர்மினல்</string>
+    <string name="notification_title">PDroidspaces டெர்மினல்</string>
     <string name="system_default">கணினி இயல்புநிலை</string>
     <string name="restart_service">சேவையை மீண்டும் தொடங்கவும்</string>
     <string name="error_gateway_not_installed">இந்த நுழைவாயில் கொள்கலன் நிறுவப்படவில்லை</string>

@@ -1,17 +1,26 @@
 [English](../../README.md) | 简体中文
 
-<img src="../resources/readme/hero-zh.png" alt="真正的 Linux，运行在 Android 上，systemd 等功能一应俱全。Droidspaces 直接在手机自身的内核上运行完整的 Linux 发行版。" width="100%">
+<img src="../resources/readme/hero-zh.png" alt="真正的 Linux，运行在 Android 上，systemd 等功能一应俱全。PDroidspaces 直接在手机自身的内核上运行完整的 Linux 发行版。" width="100%">
 
-[![Latest release](https://img.shields.io/github/v/release/ravindu644/Droidspaces-OSS?label=Release&style=for-the-badge)](https://github.com/ravindu644/Droidspaces-OSS/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/yankedi/PDroidspaces-OSS?label=Release&style=for-the-badge)](https://github.com/yankedi/PDroidspaces-OSS/releases/latest)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)](../../LICENSE)
-[![Website](https://img.shields.io/badge/Website-droidspaces.org-1F6FEB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.droidspaces.org)
-[![Telegram channel](https://img.shields.io/badge/Telegram-Channel-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Droidspaces)
+[![Upstream](https://img.shields.io/badge/Upstream-Droidspaces--OSS-1F6FEB?style=for-the-badge&logo=github)](https://github.com/ravindu644/Droidspaces-OSS)
 
-# Droidspaces
+# PDroidspaces
 
-Droidspaces 在已 root 的 Android 手机或 Linux PC 上，以容器方式运行完整的 Linux 发行版。每个容器都在宿主机内核上启动自己的 init 系统，无论是 systemd、OpenRC 还是其他。
+**PDroidspaces**（`P` 意为 Privacy / 隐私）是基于 [ravindu644](https://github.com/ravindu644) 与原项目组开发的 [Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS) 的隐私加固分支。
+
+PDroidspaces 在已 root 的 Android 手机或 Linux PC 上，以容器方式运行完整的 Linux 发行版。每个容器都在宿主机内核上启动自己的 init 系统，无论是 systemd、OpenRC 还是其他，同时尽可能减少对宿主机可见的运行时痕迹。它与上游的容器、配置文件、SELinux 策略（`droidspacesd`）、`/data/local/Droidspaces` 工作目录以及 `droidspaces` CLI 命令保持完全兼容，可原地平滑替换。
 
 **这并非模拟器，也不是虚拟机**，程序以原生速度运行。所有功能都由一个不到 400 KB 的静态二进制完成，Android 应用则负责驱动它，让你无需终端即可上手。
+
+## 隐私加固特性（本分支新增）
+
+相较于上游 Droidspaces-OSS，PDroidspaces 额外引入了三项宿主机痕迹隔离补丁：
+
+1. **隔离 `devpts` 会话 PTY（`fsopen`/`fsconfig`/`fsmount` + `TIOCGPTPEER`）**：容器会话 PTY 在独立挂载的私有 `devpts` 实例中分配，不再占用宿主机 `/dev/pts`，消除宿主机侧 `uid=0` 的 `/dev/pts` 节点暴露。
+2. **私有文件系统 Unix Socket（`<workspace>/Sock/`）**：将全局 `@droidspaces*` 抽象命名空间 Unix Socket 替换为 `<workspace>/Sock/daemon.sock` 与 `<workspace>/Sock/cmd/<safe>.cmd` 文件系统套接字（Android 端权限 `0700`/`0600`，Linux 端 `0750`/`0660 root:droidspaces`），避免在 `/proc/net/unix` 暴露全局抽象套接字特征。
+3. **私有挂载命名空间挂载 `.img` 根文件系统（`unshare(CLONE_NEWNS)` + `MS_SLAVE` 于 `<workspace>/Mnt/`）**：容器 `.img` 稀疏镜像与 loop 设备挂载保持在容器私有挂载命名空间树内，不再向宿主机 `/proc/1/mountinfo` 或应用进程的挂载表暴露 `/mnt/Droidspaces` 等全局挂载路径。
 
 ## 你能得到什么
 
@@ -27,7 +36,7 @@ Droidspaces 在已 root 的 Android 手机或 Linux PC 上，以容器方式运�
 **Android**
 
 - 已 root 的设备。**推荐 KernelSU**，Magisk 和 APatch 也可以。
-- 内核需启用 Droidspaces 所需的选项。多数原厂内核都没有。参见[内核配置指南](Kernel-Configuration.md)，或从[社区支持的设备](community-supported-devices.md)列表中挑选手机，该列表会链接到现成的内核。
+- 内核需启用 PDroidspaces / Droidspaces 所需的选项。多数原厂内核都没有。参见[内核配置指南](Kernel-Configuration.md)，或从[社区支持的设备](community-supported-devices.md)列表中挑选手机，该列表会链接到现成的内核。
 - 内核 3.10 或更新。4.9 及以上是大多数发行版工作良好的版本。
 
 **Linux**
@@ -38,7 +47,7 @@ Droidspaces 在已 root 的 Android 手机或 Linux PC 上，以容器方式运�
 
 **Android**
 
-1. 从[最新发行版](https://github.com/ravindu644/Droidspaces-OSS/releases/latest)安装 APK，授予 root 权限，打开应用，让它安装后端。它提示时重启。
+1. 从[最新发行版](https://github.com/yankedi/PDroidspaces-OSS/releases/latest)安装 APK，授予 root 权限，打开应用，让它安装后端。它提示时重启。
 2. 打开 **容器** 标签页，点击 **+**，再点 **仓库**。选择一个发行版，点 **下载**，再点 **安装**，然后按向导完成设置。
 3. 点击 **启动**。打开 **面板** 标签页，点 **终端** 即可获得一个 shell。
 
@@ -46,7 +55,18 @@ Droidspaces 在已 root 的 Android 手机或 Linux PC 上，以容器方式运�
 
 **Linux**
 
-[Linux 安装指南](Installation-Linux.md)介绍如何安装 Droidspaces、从哪里获取 rootfs，以及如何把它放进镜像文件。
+[Linux 安装指南](Installation-Linux.md)介绍如何安装二进制、从哪里获取 rootfs，以及如何把它放进镜像文件。
+
+## 使用 Nix Flake 构建
+
+PDroidspaces 仓库内置了 `flake.nix`，可开箱进行可复现的 musl 静态交叉编译并提供完整的开发 Shell：
+
+```sh
+nix build .#aarch64     # 构建静态 stripped aarch64 二进制
+nix build .#x86_64      # 构建静态 stripped x86_64 二进制
+nix build               # 构建当前架构静态 stripped 二进制
+nix develop             # 进入含 musl 交叉工具链、clang-format、adb 的开发环境
+```
 
 ## 截图
 
@@ -62,7 +82,7 @@ Droidspaces 在已 root 的 Android 手机或 Linux PC 上，以容器方式运�
 
 > [!WARNING]
 >
-> Droidspaces 是一个特权容器。
+> PDroidspaces 是一个特权容器运行时。
 >
 > 容器内的 root 权限很强大，恶意的 root 进程可以触达宿主机。
 >
@@ -72,7 +92,7 @@ Droidspaces 在已 root 的 Android 手机或 Linux PC 上，以容器方式运�
 
 ## 文档
 
-以下所有内容也在[文档站点](https://www.droidspaces.org/docs/)上，可直接阅读和搜索。
+完整中文指南位于 [Documentation/zh-CN/](.)（上游通用文档亦发布于 [droidspaces.org/docs](https://www.droidspaces.org/docs/)）：
 
 | 页面 | 内容 |
 |------|------|
@@ -84,30 +104,34 @@ Droidspaces 在已 root 的 Android 手机或 Linux PC 上，以容器方式运�
 | [从零开始的网络基础](Networking-From-Zero.md) | 网络模式如何工作，从 IP 地址一直讲到 OpenWrt 网关。 |
 | [显示、音频与桌面](Graphics-and-Audio.md) | Android 和 Linux 上的 GPU 加速、声音与桌面环境。 |
 | [Anland](Anland.md) | 通过 Anland 应用在 Android 上运行 Wayland 桌面，适用于 KDE Plasma 等 Wayland 合成器。 |
-| [内核配置](Kernel-Configuration.md) | 构建支持 Droidspaces 的 Android 内核。 |
+| [内核配置](Kernel-Configuration.md) | 构建支持 Droidspaces/PDroidspaces 的 Android 内核。 |
 | [实用配方](Cool-things-you-can-do.md) | 用 Tailscale 把手机变成家庭服务器、在容器里跑 Docker，以及更多。 |
 | [故障排查](Troubleshooting.md) | 症状、原因和解决办法。 |
 | [社区支持的设备](community-supported-devices.md) | 已知可运行 Droidspaces 的手机及其内核源码。 |
-| [NixOS](Nix-NixOS.md) | 构建并配置 NixOS 容器。 |
-| [卸载](Uninstallation.md) | 从 Android 或 Linux 上移除 Droidspaces。 |
+| [Nix/NixOS](Nix-NixOS.md) | 使用 Nix Flake 构建二进制并配置 NixOS 容器。 |
+| [卸载](Uninstallation.md) | 从 Android 或 Linux 上移除 PDroidspaces / Droidspaces。 |
 
 ## 社区与贡献
 
-提问和求助：[Telegram 频道](https://t.me/Droidspaces)。Bug 和功能请求：[GitHub issues](https://github.com/ravindu644/Droidspaces-OSS/issues)。
+Bug 反馈与功能建议（含本分支的隐私加固相关问题）：[GitHub issues](https://github.com/yankedi/PDroidspaces-OSS/issues)。
 
-代码贡献请先阅读 [CONTRIBUTING.md](./CONTRIBUTING.md)。应用翻译在 Weblate 上：
+请**不要**将本分支的问题或涉及“隐藏容器 / 过环境检测”的需求提交到上游 [ravindu644/Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS)，上游明确不接受检测对抗类需求。
 
-<a href="https://hosted.weblate.org/engage/droidspaces/">
-<img src="https://hosted.weblate.org/widget/droidspaces/open-graph.png" alt="翻译状态" />
-</a>
+代码贡献请先阅读 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
-## 致谢
+## 鸣谢
 
+谨向原项目团队致以诚挚感谢：
+
+- **[Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS)** 及其原作者 **[ravindu644](https://github.com/ravindu644)** 与全体上游贡献者：PDroidspaces 基于该项目的核心容器运行时、Android 应用、SELinux 策略、rootfs 生态及完善文档构建而成。
 - [LXC](https://github.com/lxc/lxc)，架构上的灵感来源。
-- [BusyBox](https://busybox.net/)，应用用于解压和初始化的静态二进制（[我们的构建](https://github.com/Droidspaces/busybox-droidspaces)，提交 d14464f1）。
+- [BusyBox](https://busybox.net/)，应用用于解压和初始化的静态二进制（[上游 Droidspaces 构建](https://github.com/Droidspaces/busybox-droidspaces)，提交 d14464f1）。
 - [ReTerminal](https://github.com/RohitKushvaha01/ReTerminal)、[Termux](https://github.com/termux/termux-app) 和 [LXC-Manager](https://github.com/Container-On-Android/LXC-Manager)，终端模拟器后端。
 - [JetBrains Mono](https://www.jetbrains.com/legalforms/fonts/)，应用中的等宽字体，遵循 [SIL Open Font License 1.1](https://scripts.sil.org/OFL)。
 
 ## 许可证
 
-[GNU General Public License v3.0](../../LICENSE)。版权所有 (C) 2026 [ravindu644](https://github.com/ravindu644) 及贡献者。
+[GNU General Public License v3.0](../../LICENSE)。
+
+版权所有 (C) 2026 [ravindu644](https://github.com/ravindu644) 及 Droidspaces 贡献者。
+PDroidspaces 分支修改由 [yankedi](https://github.com/yankedi) 维护。

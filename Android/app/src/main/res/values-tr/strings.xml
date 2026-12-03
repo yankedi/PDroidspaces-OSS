@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Droidspaces</string>
+    <string name="app_name" translatable="false">PDroidspaces</string>
     <string name="get_started">Başla</string>
     <string name="checking_root">Root erişimi kontrol ediliyor...</string>
     <string name="root_denied">Root Erişimi Reddedilmiş</string>
@@ -49,11 +49,10 @@
     <string name="symlink_integration">Droidspaces\'i terminale entegre edin</string>
     <string name="symlink_integration_description">Android root shellde droidspaces komutuna erişmek için /system/bin dizininde bir symlink oluşturun. UYARI: Mount sisteminiz overlayfs meta modülleri ise, bu seçeneği etkinleştirmek bootloopa neden olur. Bu seçeneği yalnızca Magic Mount tabanlı mount sistemi kullanırken kullanın (Yeniden başlatma gereklidir)</string>
     <string name="about_section">Hakkında</string>
-    <string name="about_droidspaces">Droidspaces Hakkında</string>
+    <string name="about_droidspaces">PDroidspaces Hakkında</string>
     <string name="about_description">Android için LXC benzeri konteyner yöneticisi</string>
     <string name="developers">Geliştirici(ler)</string>
     <string name="developer_ravindu644" translatable="false">ravindu644</string>
-    <string name="developer_ravindu644_role">Backend, Arayüz</string>
     <string name="telegram_channel">Telegram Kanalı</string>
     <string name="contributors">Katkıda Bulunanlar</string>
     <string name="github">GitHub</string>
@@ -283,7 +282,7 @@
     <string name="starting_resizing">Boyut değiştirme işlemi başlatılıyor...</string>
     <string name="help_card_title">Droidspaces\'e yeni misiniz?</string>
     <string name="help_card_message">İlk Linux konteynerinizi nasıl kuracağınızı öğrenmek için buraya dokunun!</string>
-    <string name="help_card_url" translatable="false">https://github.com/ravindu644/Droidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
+    <string name="help_card_url" translatable="false">https://github.com/yankedi/PDroidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
     <string name="reboot_recommended">SELinux kurallarının devreye girmesi ve daemon\'ın önyüklemede başlaması için sistemi yeniden başlatmanız önerilir.</string>
     <string name="failure_in_operation">Failure in %1$sing container %2$s</string>
 </resources>

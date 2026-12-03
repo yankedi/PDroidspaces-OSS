@@ -26,7 +26,7 @@ Android 上的一切都在应用内完成，从安装后端到在运行中的容
 
 ## 第 1 步：安装应用
 
-1. 从[最新版本](https://github.com/ravindu644/Droidspaces-OSS/releases/latest)下载 APK 并安装。
+1. 从[最新版本](https://github.com/yankedi/PDroidspaces-OSS/releases/latest)下载 APK 并安装。
 2. 在 KernelSU 和 APatch 上，先在 **Root 管理器** 中为 Droidspaces 应用授予 root 权限。Magisk 会在应用请求时询问。
 3. 打开应用，点 **开始使用**。
 4. 点 **检查 Root 权限**，在 Magisk 上允许该请求。

@@ -50,11 +50,10 @@
     <string name="dynamic_color">Appliquer la palette de couleurs par défaut du système</string>
     <string name="dynamic_color_description">Utiliser le theming Monet d\'Android 12+ (Material You)</string>
     <string name="about_section">À propos</string>
-    <string name="about_droidspaces">À propos de Droidspaces</string>
+    <string name="about_droidspaces">À propos de PDroidspaces</string>
     <string name="about_description">Gestionnaire de conteneurs de style LXC pour Android</string>
     <string name="developers">Développeur(s)</string>
     <string name="developer_ravindu644" translatable="false">ravindu644</string>
-    <string name="developer_ravindu644_role">Backend, UI</string>
     <string name="telegram_channel">Chaîne Telegram</string>
     <string name="contributors">Contributeurs</string>
     <string name="github">GitHub</string>

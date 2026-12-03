@@ -1,21 +1,9 @@
 name: Feature Request
-description: Suggest an idea for Droidspaces
+description: Suggest an idea or privacy enhancement for PDroidspaces
 title: "[FEATURE]: <Short Description>"
 labels: [enhancement]
 
 body:
-  - type: markdown
-    attributes:
-      value: |
-        ## 🌐 ENGLISH ONLY
-        **All issues MUST be written in English. Non-English requests are closed automatically.**
-
-  - type: markdown
-    attributes:
-      value: |
-        ## 🚫 NOT ACCEPTED: HIDING FROM ROOT DETECTORS
-        Requests to hide Droidspaces from root or integrity detectors (Momo, Native Test, Duck Detector, Play Integrity, traces in mountinfo, sockets, `/dev/pts` and the like) are closed without discussion. See [Non-goals](https://github.com/ravindu644/Droidspaces-OSS/blob/main/CONTRIBUTING.md#non-goals).
-
   - type: textarea
     id: problem
     attributes:
@@ -48,5 +36,5 @@ body:
       options:
         - label: I have verified this is not a duplicate request.
           required: true
-        - label: This request is not about hiding Droidspaces from root or integrity detection apps.
+        - label: I understand privacy/isolation requests here stay within PDroidspaces and should not be filed upstream.
           required: true

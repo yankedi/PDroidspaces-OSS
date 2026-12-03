@@ -9,7 +9,6 @@
     <string name="about_description">適用於Android的LXC風格容器管理器</string>
     <string name="amoled_mode_description">為OLED螢幕提供純黑背景</string>
     <string name="review_configuration">查看配置</string>
-    <string name="developer_ravindu644_role">維護者</string>
     <string name="save_changes">儲存變更</string>
     <string name="view_logs">查看日誌</string>
     <string name="hostname_placeholder">留空以使用預設值</string>
@@ -217,7 +216,7 @@
     <string name="hostname_hint">若留空，將使用容器名稱作為主機名</string>
     <string name="not_configured">未配置</string>
     <string name="failed_to_update_config">更新配置失敗</string>
-    <string name="about_droidspaces">關於 Droidspaces</string>
+    <string name="about_droidspaces">關於 PDroidspaces</string>
     <string name="error_octet_range">範圍：1-254</string>
     <string name="continue_button">繼續</string>
     <string name="android_storage_description">掛載 Android 存儲空間</string>
@@ -306,7 +305,7 @@
     <string name="starting_resizing">開始執行容量調整...</string>
     <string name="help_card_title">首次使用Droidspaces？</string>
     <string name="help_card_message">點擊此處，了解如何設定Linux 容器吧！</string>
-    <string name="help_card_url" translatable="false">https://github.com/ravindu644/Droidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
+    <string name="help_card_url" translatable="false">https://github.com/yankedi/PDroidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
     <string name="privileged_mode">特權模式</string>
     <string name="privileged_nomask_desc">停用隔離遮罩以允許對/proc 和/sys 的寫入存取。注意：除非同時啟用了“硬體存取”，否則/sys 將保持唯讀狀態。</string>
     <string name="privileged_nocaps_desc">保留所有 Linux 功能（完整 root 權限）。</string>
@@ -353,7 +352,7 @@
     <string name="custom_init_error_absolute">必須使用絕對路徑（以 / 開頭)</string>
     <string name="custom_init_warning">除非您完全清楚自己在做什麼，否則請勿更改此設定。設定錯誤的初始化二進位檔案將導致容器無法啟動。</string>
     <string name="custom_init_option">自定義Init</string>
-    <string name="notification_title">Droidspaces 終端</string>
+    <string name="notification_title">PDroidspaces 終端</string>
     <string name="notification_action_exit">離開</string>
     <string name="notification_wakelock_on">喚醒鎖定：開啟</string>
     <string name="notification_wakelock_off">喚醒鎖定：關閉</string>
@@ -519,7 +518,7 @@
     <string name="experimental_section">實驗性</string>
     <string name="treat_as_64bit">使用64位元後端</string>
     <string name="treat_as_64bit_description">您的作業系統是 32 位元的，但核心是 64 位元的。請安裝 64 位元後端，並改為列出 64 位元 rootfs 映像檔。</string>
-    <string name="app_update_message">Droidspaces %1$s 已就緒。點擊以在 GitHub 上開啟正式版本。</string>
+    <string name="app_update_message">PDroidspaces %1$s 已就緒。點擊以在 GitHub 上開啟正式版本。</string>
     <string name="updates_section">更新</string>
     <string name="check_app_updates">檢查應用程式更新</string>
     <string name="check_app_updates_description">應用程式啟動時，檢查 GitHub 上是否有新版本發布</string>

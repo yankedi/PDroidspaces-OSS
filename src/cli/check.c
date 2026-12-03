@@ -133,15 +133,15 @@ int check_requirements_hw(int hw_access) {
 
   if (!check_pivot_root()) {
     ds_error("pivot_root syscall is not supported on the current filesystem");
-    ds_log("Droidspaces requires a rootfs that supports pivot_root (not "
-           "ramfs).");
+    ds_log(DS_PROJECT_NAME " requires a rootfs that supports pivot_root (not "
+                           "ramfs).");
     missing++;
   }
 
   if (!check_kernel_version_supported()) {
     ds_error("Kernel version is too old");
-    ds_log("Droidspaces requires at least Linux %d.%d.0.", DS_MIN_KERNEL_MAJOR,
-           DS_MIN_KERNEL_MINOR);
+    ds_log(DS_PROJECT_NAME " requires at least Linux %d.%d.0.",
+           DS_MIN_KERNEL_MAJOR, DS_MIN_KERNEL_MINOR);
     missing++;
   }
 
@@ -197,17 +197,16 @@ int check_requirements_detailed(int json_output) {
 
   check_root();
 
-  check_append("\n" C_BOLD
-               "Droidspaces v%s - Checking system requirements..." C_RESET
-               "\n\n",
+  check_append("\n" C_BOLD DS_PROJECT_NAME
+               " v%s - Checking system requirements..." C_RESET "\n\n",
                DS_VERSION);
 
   int missing_must = 0;
 
   /* MUST HAVE */
-  check_append(C_BOLD
-               "[MUST HAVE]" C_RESET
-               "\nThese features are required for Droidspaces to work:\n\n");
+  check_append(C_BOLD "[MUST HAVE]" C_RESET
+                      "\nThese features are required for " DS_PROJECT_NAME
+                      " to work:\n\n");
 
   if (!is_root)
     missing_must++;
@@ -405,10 +404,10 @@ int check_requirements_detailed(int json_output) {
   /* FINAL SUMMARY */
   check_append("\n" C_BOLD "Summary:" C_RESET "\n\n");
   if (missing_must > 0)
-    check_append(
-        "  [" C_RED "✗" C_RESET
-        "] %d required feature(s) missing - Droidspaces will not work\n",
-        missing_must);
+    check_append("  [" C_RED "✗" C_RESET
+                 "] %d required feature(s) missing - " DS_PROJECT_NAME
+                 " will not work\n",
+                 missing_must);
   else
     check_append("  [" C_GREEN "✓" C_RESET "] All required features found!\n");
 

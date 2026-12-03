@@ -44,11 +44,10 @@
     <string name="dynamic_color">I-apply ang Default nga Color Palette sa System</string>
     <string name="dynamic_color_description">Gamita ang Android 12+ Monet theming (Material You)</string>
     <string name="about_section">Mahitungod</string>
-    <string name="about_droidspaces">Mahitungod sa Droidspaces</string>
+    <string name="about_droidspaces">Mahitungod sa PDroidspaces</string>
     <string name="about_description">LXC-Style nga container manager alang sa Android</string>
     <string name="developers">(Mga) Developer</string>
     <string name="developer_ravindu644" translatable="false">ravindu644</string>
-    <string name="developer_ravindu644_role">Backend, UI</string>
     <string name="telegram_channel">Telegram Channel</string>
     <string name="contributors">Mga Contributor</string>
     <string name="github">GitHub</string>

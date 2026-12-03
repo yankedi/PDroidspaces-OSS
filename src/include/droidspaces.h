@@ -72,7 +72,7 @@
 
 /* Constants */
 
-#define DS_PROJECT_NAME "Droidspaces"
+#define DS_PROJECT_NAME "PDroidspaces"
 #define DS_VERSION "7.2.0"
 #define DS_MIN_KERNEL_MAJOR 3
 #define DS_MIN_KERNEL_MINOR 10
@@ -84,8 +84,9 @@
 #define DS_MIN_PIDS_LIMIT 16
 #define DS_RECOMMENDED_KERNEL_MAJOR 4
 #define DS_RECOMMENDED_KERNEL_MINOR 14
-#define DS_AUTHOR "ravindu644"
-#define DS_REPO "https://github.com/ravindu644/Droidspaces-OSS"
+#define DS_AUTHOR "yankedi (based on Droidspaces by ravindu644)"
+#define DS_REPO "https://github.com/yankedi/PDroidspaces-OSS"
+#define DS_UPSTREAM_REPO "https://github.com/ravindu644/Droidspaces-OSS"
 #define DS_UUID_LEN 32
 #define DS_STOP_TIMEOUT 15       /* seconds */
 #define DS_RETRY_DELAY_US 200000 /* 200ms */

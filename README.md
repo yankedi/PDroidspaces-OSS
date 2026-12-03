@@ -1,17 +1,26 @@
 English | [简体中文](./Documentation/zh-CN/README.md)
 
-<img src="Documentation/resources/readme/hero.png" alt="Real Linux on Android, systemd and all. Droidspaces runs full Linux distributions directly on your phone's own kernel." width="100%">
+<img src="Documentation/resources/readme/hero.png" alt="Real Linux on Android, systemd and all. PDroidspaces runs full Linux distributions directly on your phone's own kernel." width="100%">
 
-[![Latest release](https://img.shields.io/github/v/release/ravindu644/Droidspaces-OSS?label=Release&style=for-the-badge)](https://github.com/ravindu644/Droidspaces-OSS/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/yankedi/PDroidspaces-OSS?label=Release&style=for-the-badge)](https://github.com/yankedi/PDroidspaces-OSS/releases/latest)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)](./LICENSE)
-[![Website](https://img.shields.io/badge/Website-droidspaces.org-1F6FEB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.droidspaces.org)
-[![Telegram channel](https://img.shields.io/badge/Telegram-Channel-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Droidspaces)
+[![Upstream](https://img.shields.io/badge/Upstream-Droidspaces--OSS-1F6FEB?style=for-the-badge&logo=github)](https://github.com/ravindu644/Droidspaces-OSS)
 
-# Droidspaces
+# PDroidspaces
 
-Droidspaces runs full Linux distributions as containers on a rooted Android phone or a Linux PC. Each container boots its own init system, whether systemd, OpenRC or any other, on the host's kernel.
+**PDroidspaces** (`P` = Privacy) is a privacy-hardened fork of [Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS) by [ravindu644](https://github.com/ravindu644) and contributors.
+
+PDroidspaces runs full Linux distributions as containers on a rooted Android phone or a Linux PC. Each container boots its own init system, whether systemd, OpenRC or any other, on the host's kernel, while minimizing host-visible runtime artifacts. It stays drop-in compatible with upstream containers, configuration files, SELinux policy (`droidspacesd`), `/data/local/Droidspaces` workspaces, and CLI commands (`droidspaces`).
 
 **There is no emulation and no virtual machine**, so programs run at native speed. One static binary under 400 KB does all of it, and the Android app drives that binary so you never need a terminal to get started.
+
+## Privacy Enhancements (Fork Additions)
+
+Compared to upstream Droidspaces-OSS, PDroidspaces adds three host-isolation patches:
+
+1. **Detached `devpts` session PTYs (`fsopen`/`fsconfig`/`fsmount` + `TIOCGPTPEER`)**: Container session PTYs are allocated on a private detached `devpts` superblock instead of the host `/dev/pts`, eliminating host-visible `uid=0` `/dev/pts` nodes.
+2. **Private filesystem Unix sockets (`<workspace>/Sock/`)**: Replaces global `@droidspaces*` abstract Unix sockets with filesystem sockets under `<workspace>/Sock/daemon.sock` and `<workspace>/Sock/cmd/<safe>.cmd` (`0700`/`0600` on Android, `0750`/`0660 root:droidspaces` on Linux), eliminating entries in `/proc/net/unix` abstract namespaces.
+3. **Private mount-namespace `.img` mounts (`unshare(CLONE_NEWNS)` + `MS_SLAVE` under `<workspace>/Mnt/`)**: Container rootfs `.img` loop mounts stay private to the container's mount namespace tree rather than exposing global `/mnt/Droidspaces` mounts in `/proc/1/mountinfo` or app mount tables.
 
 ## What you get
 
@@ -27,7 +36,7 @@ Droidspaces runs full Linux distributions as containers on a rooted Android phon
 **Android**
 
 - A rooted device. **KernelSU is recommended**. Magisk and APatch work too.
-- A kernel built with the options Droidspaces needs. Most stock kernels lack them. See the [kernel configuration guide](Documentation/Kernel-Configuration.md), or pick a phone from the [community-supported devices](Documentation/community-supported-devices.md) list, which links to ready-made kernels.
+- A kernel built with the options PDroidspaces / Droidspaces needs. Most stock kernels lack them. See the [kernel configuration guide](Documentation/Kernel-Configuration.md), or pick a phone from the [community-supported devices](Documentation/community-supported-devices.md) list, which links to ready-made kernels.
 - Kernel 3.10 or newer. 4.9 and newer is where most distributions work well.
 
 **Linux**
@@ -38,7 +47,7 @@ Droidspaces runs full Linux distributions as containers on a rooted Android phon
 
 **Android**
 
-1. Install the APK from the [latest release](https://github.com/ravindu644/Droidspaces-OSS/releases/latest), grant root, open it, and let it install the backend. Reboot when it asks.
+1. Install the APK from the [latest release](https://github.com/yankedi/PDroidspaces-OSS/releases/latest), grant root, open it, and let it install the backend. Reboot when it asks.
 2. Open the **Containers** tab, tap **+**, then **Repository**. Pick a distribution, tap **Download**, then **Install**, and walk through the setup.
 3. Tap **Start**. Open the **Panel** tab and tap **Terminal** to get a shell.
 
@@ -46,7 +55,18 @@ The [Android installation guide](Documentation/Installation-Android.md) covers e
 
 **Linux**
 
-The [Linux installation guide](Documentation/Installation-Linux.md) shows how to install Droidspaces, where to get a rootfs and how to put it in an image file.
+The [Linux installation guide](Documentation/Installation-Linux.md) shows how to install the binary, where to get a rootfs and how to put it in an image file.
+
+## Build with Nix Flake
+
+PDroidspaces ships a `flake.nix` with reproducible static musl builds and a ready-to-use cross-compilation devShell:
+
+```sh
+nix build .#aarch64     # Static stripped aarch64 binary
+nix build .#x86_64      # Static stripped x86_64 binary
+nix build               # Static stripped native binary
+nix develop             # DevShell with musl cross-compilers, clang-format, adb
+```
 
 ## Screenshots
 
@@ -62,7 +82,7 @@ The [Linux installation guide](Documentation/Installation-Linux.md) shows how to
 
 > [!WARNING]
 >
-> Droidspaces is a privileged container runtime.
+> PDroidspaces is a privileged container runtime.
 >
 > Root inside a container is powerful, and a hostile root process can reach the host.
 >
@@ -72,7 +92,7 @@ The [Linux installation guide](Documentation/Installation-Linux.md) shows how to
 
 ## Documentation
 
-Everything below is also on the [documentation site](https://www.droidspaces.org/docs/), rendered and searchable.
+Guides live in [Documentation/](Documentation/) (upstream's general documentation is also mirrored at [droidspaces.org/docs](https://www.droidspaces.org/docs/)):
 
 | Page | What it covers |
 |------|----------------|
@@ -84,30 +104,34 @@ Everything below is also on the [documentation site](https://www.droidspaces.org
 | [Networking from zero](Documentation/Networking-From-Zero.md) | How the network modes work, from IP addresses up to an OpenWrt gateway. |
 | [Display, audio and desktop](Documentation/Graphics-and-Audio.md) | GPU acceleration, sound and a desktop environment on Android and Linux. |
 | [Anland](Documentation/Anland.md) | A Wayland desktop on Android through the Anland app, for KDE Plasma and other Wayland compositors. |
-| [Kernel configuration](Documentation/Kernel-Configuration.md) | Building an Android kernel with Droidspaces support. |
+| [Kernel configuration](Documentation/Kernel-Configuration.md) | Building an Android kernel with Droidspaces/PDroidspaces support. |
 | [Recipes](Documentation/Cool-things-you-can-do.md) | A phone as a home server with Tailscale, Docker inside a container, and more. |
 | [Troubleshooting](Documentation/Troubleshooting.md) | Symptoms, causes and fixes. |
 | [Community-supported devices](Documentation/community-supported-devices.md) | Phones known to run Droidspaces, with kernel sources. |
-| [NixOS](Documentation/Nix-NixOS.md) | Building and configuring a NixOS container. |
-| [Uninstallation](Documentation/Uninstallation.md) | Removing Droidspaces from Android or Linux. |
+| [Nix/NixOS](Documentation/Nix-NixOS.md) | Building binaries with Nix Flake and configuring a NixOS container. |
+| [Uninstallation](Documentation/Uninstallation.md) | Removing PDroidspaces / Droidspaces from Android or Linux. |
 
 ## Community and contributing
 
-Questions and help: the [Telegram channel](https://t.me/Droidspaces). Bugs and feature requests: [GitHub issues](https://github.com/ravindu644/Droidspaces-OSS/issues).
+Bugs and feature requests (including fork-specific privacy issues): [GitHub issues](https://github.com/yankedi/PDroidspaces-OSS/issues).
 
-Code contributions start with [CONTRIBUTING.md](CONTRIBUTING.md). App translations are on Weblate:
+Please do **not** open issues about PDroidspaces or host-visibility/hiding requests on upstream [ravindu644/Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS), as host-detector hiding is explicitly out of scope upstream.
 
-<a href="https://hosted.weblate.org/engage/droidspaces/">
-<img src="https://hosted.weblate.org/widget/droidspaces/open-graph.png" alt="Translation status" />
-</a>
+Code contributions start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Credits
+## Acknowledgements & Credits
 
+Special thanks to the original Droidspaces project team:
+
+- **[Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS)** by **[ravindu644](https://github.com/ravindu644)** and all upstream contributors for building the core container runtime, Android app, SELinux policy, rootfs ecosystem, and documentation that PDroidspaces is based on.
 - [LXC](https://github.com/lxc/lxc), the architectural inspiration.
-- [BusyBox](https://busybox.net/), the static binary the app uses for extraction and setup ([our build](https://github.com/Droidspaces/busybox-droidspaces), commit d14464f1).
+- [BusyBox](https://busybox.net/), the static binary the app uses for extraction and setup ([upstream Droidspaces build](https://github.com/Droidspaces/busybox-droidspaces), commit d14464f1).
 - [ReTerminal](https://github.com/RohitKushvaha01/ReTerminal), [Termux](https://github.com/termux/termux-app) and [LXC-Manager](https://github.com/Container-On-Android/LXC-Manager), the terminal emulator backend.
 - [JetBrains Mono](https://www.jetbrains.com/legalforms/fonts/), the monospace typeface in the app, under the [SIL Open Font License 1.1](https://scripts.sil.org/OFL).
 
 ## License
 
-[GNU General Public License v3.0](./LICENSE). Copyright (C) 2026 [ravindu644](https://github.com/ravindu644) and contributors.
+[GNU General Public License v3.0](./LICENSE).
+
+Copyright (C) 2026 [ravindu644](https://github.com/ravindu644) and Droidspaces contributors.
+PDroidspaces fork modifications by [yankedi](https://github.com/yankedi).

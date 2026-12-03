@@ -44,11 +44,10 @@
     <string name="dynamic_color">I-apply so Default Color Palette na System</string>
     <string name="dynamic_color_description">Usaren so Android 12+ Monet theming (Material You)</string>
     <string name="about_section">Nipaakar</string>
-    <string name="about_droidspaces">Nipaakar ed Droidspaces</string>
+    <string name="about_droidspaces">Nipaakar ed PDroidspaces</string>
     <string name="about_description">LXC-Style ya container manager parad Android</string>
     <string name="developers">(Saray) Developer</string>
     <string name="developer_ravindu644" translatable="false">ravindu644</string>
-    <string name="developer_ravindu644_role">Backend, UI</string>
     <string name="telegram_channel">Telegram Channel</string>
     <string name="contributors">Saray Contributor</string>
     <string name="github">GitHub</string>

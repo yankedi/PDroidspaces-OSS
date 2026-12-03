@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Droidspaces</string>
+    <string name="app_name" translatable="false">PDroidspaces</string>
     <string name="get_started">始める</string>
     <string name="checking_root">ルートアクセス権限を確認中…</string>
     <string name="root_denied">ルートアクセス権限が拒否されました</string>
@@ -47,7 +47,7 @@
     <string name="daemon_mode">デーモンモード</string>
     <string name="daemon_mode_description">Magisk/APatch、 GrapheneOSなどによるseccompブロックを回避する為に、ドロイドスペースを恒久的なシステムレベルのデーモンとして実行します。これによってユーザ空間からコマンドを実行し、特権操作が可能になります。（再起動が必要です）</string>
     <string name="symlink_integration">ドロイドスペースをシステムのパスに統合する</string>
-    <string name="about_droidspaces">ドロイドスペースについて</string>
+    <string name="about_droidspaces">PDroidspaces について</string>
     <string name="bug_report_title">バグ報告</string>
     <string name="ok">確定</string>
     <string name="no_containers_installed">コンテナがインストールされていません</string>
@@ -207,7 +207,6 @@
     <string name="logs_copied">記録がクリップボードにコピーされました</string>
     <string name="terminal_card_desc">このコンテナ内で対話可能なシェルを開く</string>
     <string name="select_user_to_enter">コンテナにどのユーザとして入るか選択する:</string>
-    <string name="developer_ravindu644_role">筆頭開発者</string>
     <string name="failure_in_operation">%2$sコンテナを%1$sできませんでした</string>
     <string name="uninstall_container_message">これより「%1$s」コンテナとそのデータの恒久的削除を実施します。この操作は取り消せませんぞ。\n\nもしコンテナが実行中だった場合には、先に停止されます。</string>
     <string name="termux_x11">Termux X11を構成する</string>
@@ -267,7 +266,7 @@
     <string name="starting_resizing">容量変更作業を開始しています…</string>
     <string name="help_card_title">ドロイドスペースは初めてですか？</string>
     <string name="help_card_message">初めてのLinuxコンテナをセットアップする方法を学ぶには、こちらをタップしてくだされ！</string>
-    <string name="help_card_url" translatable="false">https://github.com/ravindu644/Droidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
+    <string name="help_card_url" translatable="false">https://github.com/yankedi/PDroidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
     <string name="volatile_mode">⚠️危ないモード</string>
     <string name="masked_legend">隠匿中</string>
     <string name="unmask">見せる</string>
@@ -332,7 +331,7 @@
     <string name="repo_not_found_in_repo">%1$s はリポジトリ内では見つかりませんでした</string>
     <string name="please_wait_hint">要求を処理しています。しばらくお待ちください…</string>
     <string name="restore">復元</string>
-    <string name="notification_title">Droidspaces ターミナル</string>
+    <string name="notification_title">PDroidspaces ターミナル</string>
     <string name="notification_action_exit">終了</string>
     <string name="notification_wakelock_on">画面起動ロック: 有効</string>
     <string name="notification_wakelock_off">画面起動ロック: 無効</string>

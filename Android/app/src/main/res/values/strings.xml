@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App Info -->
-    <string name="app_name">Droidspaces</string>
+    <string name="app_name">PDroidspaces</string>
 
     <!-- Welcome Screen -->
     <string name="welcome_headline">Real Linux on your phone</string>
-    <string name="welcome_body">Droidspaces runs full distributions in containers on your device\'s own kernel. No emulator, no virtual machine.</string>
+    <string name="welcome_body">PDroidspaces runs full distributions in containers on your device\'s own kernel. No emulator, no virtual machine.</string>
     <string name="get_started">Get Started</string>
     <string name="next">Next</string>
     <string name="page_counter">%1$d of %2$d</string>
@@ -33,7 +33,7 @@
     <string name="root_denied">Root Access Denied</string>
     <string name="root_required_message">Root access is required to manage containers.</string>
     <string name="check_root_access">Check Root Access</string>
-    <string name="root_access_body">Droidspaces needs root to create containers. Your root manager will ask you to allow it.</string>
+    <string name="root_access_body">PDroidspaces needs root to create containers. Your root manager will ask you to allow it.</string>
     <string name="skip">Skip</string>
     <string name="continue_button">Continue</string>
 
@@ -58,7 +58,7 @@
     <string name="backend_not_installed">Backend: Not installed</string>
     <string name="backend_corrupted">Backend: Corrupted</string>
     <string name="root_unavailable">Root access is unavailable.</string>
-    <string name="grant_root_message">Grant root access to continue exploring droidspaces !</string>
+    <string name="grant_root_message">Grant root access to continue exploring PDroidspaces !</string>
     <string name="unknown">Unknown</string>
     <string name="easter_egg_warning">The backend is fine, no need to spam it 🙂</string>
     <string name="easter_egg_reward">You asked for it 🎵</string>
@@ -113,15 +113,19 @@
     <string name="dynamic_color_description">Use Android 12+ Monet theming (Material You)</string>
     <string name="accent_color">Accent Color</string>
     <string name="daemon_mode">Daemon Mode</string>
-    <string name="daemon_mode_description">Run Droidspaces as a persistent system-level daemon to bypass seccomp blocks from Magisk/APatch, GrapheneOS, etc. This enables high-privilege operations by fetching and running commands from userspace (Reboot required).</string>
-    <string name="symlink_integration">Integrate Droidspaces to the system path</string>
+    <string name="daemon_mode_description">Run PDroidspaces as a persistent system-level daemon to bypass seccomp blocks from Magisk/APatch, GrapheneOS, etc. This enables high-privilege operations by fetching and running commands from userspace (Reboot required).</string>
+    <string name="symlink_integration">Integrate PDroidspaces to the system path</string>
     <string name="symlink_integration_description">Create a symlink at /system/bin to access the droidspaces command in Android root shell. WARNING: ENABLING THIS CAUSES BOOTLOOP IF YOUR MOUNT SYSTEM IS OVERLAYFS meta modules. Only use this option when using Magic Mount-based mount system or kernel based "nomount" mount system (Reboot required)</string>
     <string name="about_section">About</string>
-    <string name="about_droidspaces">About Droidspaces</string>
-    <string name="about_description">LXC-Style container manager for Android</string>
+    <string name="about_droidspaces">About PDroidspaces</string>
+    <string name="about_description">Privacy-hardened LXC-style container manager for Android, forked from Droidspaces</string>
     <string name="developers">Developer(s)</string>
+    <string name="developer_yankedi" translatable="false">yankedi</string>
+    <string name="developer_yankedi_role">Fork Maintainer (PDroidspaces)</string>
     <string name="developer_ravindu644">ravindu644</string>
-    <string name="developer_ravindu644_role">Maintainer</string>
+    <string name="developer_ravindu644_role">Original Author (Droidspaces)</string>
+    <string name="upstream_project">Upstream: Droidspaces-OSS</string>
+    <string name="upstream_project_subtitle">Original project by ravindu644 &amp; team</string>
     <string name="telegram_channel">Telegram Channel</string>
     <string name="contributors">Contributors</string>
     <string name="github">GitHub</string>
@@ -411,10 +415,10 @@
     <string name="installation_complete">Installation Complete</string>
     <string name="installation_failed">Installation Failed</string>
     <string name="done">Done</string>
-    <string name="installing_droidspaces">Installing Droidspaces</string>
+    <string name="installing_droidspaces">Installing PDroidspaces</string>
     <string name="installing_backend_message">Setting up the backend. This takes a moment.</string>
-    <string name="backend_installed_success">Droidspaces backend installed successfully</string>
-    <string name="backend_installed_unsupported_kernel">Droidspaces backend installed successfully, but this kernel has no Droidspaces support.</string>
+    <string name="backend_installed_success">PDroidspaces backend installed successfully</string>
+    <string name="backend_installed_unsupported_kernel">PDroidspaces backend installed successfully, but this kernel has no PDroidspaces support.</string>
     <string name="module_installation_failed">Module installation failed</string>
     <string name="binary_installation_failed">Binary installation failed</string>
 
@@ -533,12 +537,12 @@
 
     <!-- Empty State -->
     <string name="backend_not_available">Backend not available</string>
-    <string name="backend_not_available_description">Droidspaces backend is not installed or corrupted. Please install it first.</string>
+    <string name="backend_not_available_description">PDroidspaces backend is not installed or corrupted. Please install it first.</string>
     <string name="root_access_not_available">Root access not available</string>
     <string name="root_access_not_available_description">This page is disabled as root access is unavailable</string>
     <string name="kernel_unsupported">Kernel not supported</string>
-    <string name="kernel_unsupported_description">This page is disabled as this kernel is missing features Droidspaces needs</string>
-    <string name="kernel_unsupported_message">Tap to learn how to configure your kernel for Droidspaces.</string>
+    <string name="kernel_unsupported_description">This page is disabled as this kernel is missing features PDroidspaces needs</string>
+    <string name="kernel_unsupported_message">Tap to learn how to configure your kernel for PDroidspaces.</string>
 
     <!-- Dialog Utils -->
     <string name="operation_failed_title">Operation Failed</string>
@@ -606,7 +610,7 @@
     <!-- Requirements -->
     <string name="check_requirements">Check Requirements</string>
     <string name="requirements_check_title">Requirements Check</string>
-    <string name="requirements_for_droidspaces">Requirements for Droidspaces</string>
+    <string name="requirements_for_droidspaces">Requirements for PDroidspaces</string>
     <string name="requirements_check_completed_successfully">Requirements check completed successfully</string>
     <string name="requirements_check_completed_with_errors">Requirements check completed with errors</string>
     <string name="kernel_requirements_copied">Kernel requirements copied to clipboard</string>
@@ -623,12 +627,12 @@
 
     <!-- Notification Permission -->
     <string name="notification_permission_title">Notification Permission</string>
-    <string name="notification_permission_rationale">Droidspaces needs to show a persistent notification to keep your terminal sessions running in the background. Without this, Android (especially on Samsung devices) might kill the terminal service unexpectedly.</string>
+    <string name="notification_permission_rationale">PDroidspaces needs to show a persistent notification to keep your terminal sessions running in the background. Without this, Android (especially on Samsung devices) might kill the terminal service unexpectedly.</string>
     <string name="allow">Allow</string>
     <string name="not_now">Not now</string>
 
     <!-- Terminal Session Notification -->
-    <string name="notification_title">Droidspaces Terminal</string>
+    <string name="notification_title">PDroidspaces Terminal</string>
     <string name="notification_action_exit">EXIT</string>
     <string name="notification_wakelock_on">Wake lock: ON</string>
     <string name="notification_wakelock_off">Wake lock: OFF</string>
@@ -655,9 +659,9 @@
     <string name="resize_dialog_message">Resizing the sparse image for \"%1$s\". Increasing size is safer than shrinking. Please backup your data.</string>
     <string name="starting_migration">Starting migration operation...</string>
     <string name="starting_resizing">Starting resizing operation...</string>
-    <string name="help_card_title">New to Droidspaces?</string>
+    <string name="help_card_title">New to PDroidspaces?</string>
     <string name="help_card_message">Tap here to learn how to setup your first Linux container!</string>
-    <string name="help_card_url">https://github.com/ravindu644/Droidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
+    <string name="help_card_url">https://github.com/yankedi/PDroidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
     <string name="privileged_mode">Privileged Mode</string>
     <string name="privileged_nomask_desc">Disable jail masks to allow write access to /proc and /sys. Note: /sys remains read-only unless Hardware Access is also enabled.</string>
     <string name="privileged_nocaps_desc">Do not drop any Linux capabilities (full root power).</string>
@@ -687,7 +691,7 @@
     <string name="repo_cancel">Cancel</string>
     <string name="repo_install">Install</string>
     <string name="repo_retry">Retry</string>
-    <string name="repo_notification_description">Droidspaces rootfs download</string>
+    <string name="repo_notification_description">PDroidspaces rootfs download</string>
     <string name="repo_error_no_assets">No rootfs tarballs found in latest release</string>
     <string name="repo_dl_error_unknown">Unknown error</string>
     <string name="repo_dl_error_file_error">File system error</string>
@@ -698,7 +702,7 @@
     <string name="repo_dl_complete">Download complete, tap to install</string>
     <string name="repo_storage_permission_title">Storage Permission</string>
     <string name="repo_storage_permission_rationale">Rootfs tarballs are saved to your Downloads folder, and on this Android version that needs storage access. Without it the download cannot start.</string>
-    <string name="repo_notification_permission_rationale">Droidspaces shows download progress, a Cancel button, and a notification you can tap to install once the download finishes. The download still runs without it, you just will not see any of that.</string>
+    <string name="repo_notification_permission_rationale">PDroidspaces shows download progress, a Cancel button, and a notification you can tap to install once the download finishes. The download still runs without it, you just will not see any of that.</string>
     <string name="repo_dl_error_code">Error code %1$d</string>
     <string name="repo_status_ready">READY</string>
     <string name="repo_status_downloading">DOWNLOADING</string>
@@ -717,7 +721,7 @@
     <string name="experimental_section">Experimental</string>
     <string name="treat_as_64bit">Use the 64-bit backend</string>
     <string name="treat_as_64bit_description">Your OS is 32-bit but the kernel is 64-bit. Install the 64-bit backend and list 64-bit rootfs images instead.</string>
-    <string name="app_update_message">Droidspaces %1$s is ready. Tap to open the release on GitHub.</string>
+    <string name="app_update_message">PDroidspaces %1$s is ready. Tap to open the release on GitHub.</string>
     <string name="updates_section">Updates</string>
     <string name="check_app_updates">Check for app updates</string>
     <string name="check_app_updates_description">Look for a new release on GitHub when the app opens</string>

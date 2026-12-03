@@ -1,4 +1,4 @@
-name: Droidspaces CI
+name: PDroidspaces CI
 
 # One workflow. Every push and pull request builds the backend for every arch,
 # the Debian packages and the APK, and uploads them as an artifact. A v* tag, or
@@ -32,6 +32,7 @@ jobs:
       # The tag being released, if any
       TAG: ${{ inputs.tag_name || (github.ref_type == 'tag' && github.ref_name) || '' }}
       # The Makefile finds the toolchains in ~/toolchains/<triplet>-cross/bin
+      # Reuses upstream Droidspaces-OSS prebuilt musl cross-toolchains
       TOOLCHAINS_URL: https://github.com/ravindu644/Droidspaces-OSS/releases/download/compilers-25843896720
       HAS_TELEGRAM: ${{ secrets.API_ID != '' && secrets.API_HASH != '' }}
     steps:
@@ -120,7 +121,7 @@ jobs:
     - name: Stage & Rename Artifacts
       run: |
         HASH=$(git log -1 --pretty=%h)
-        APK_NAME="Droidspaces-universal-v${VERSION}-${HASH}.apk"
+        APK_NAME="PDroidspaces-universal-v${VERSION}-${HASH}.apk"
         TAR_NAME=$(ls droidspaces-v*-*.tar.gz)
         mkdir -p dist
         mv Android/app/build/outputs/apk/release/app-release.apk dist/${APK_NAME}
@@ -144,7 +145,7 @@ jobs:
         COMMIT_AUTHOR=$(git log -1 --pretty=format:%an)
         {
           echo "TELEGRAM_MESSAGE<<EOF"
-          echo "**Droidspaces Build Successful**"
+          echo "**PDroidspaces Build Successful**"
           echo ""
           echo "**Repository:** [${{ github.repository }}](https://github.com/${{ github.repository }})"
           echo "**Branch:** ${{ github.ref_name }}"
@@ -163,7 +164,7 @@ jobs:
     - name: Upload Final Artifacts (APK, Tarball & Debian Packages)
       uses: actions/upload-artifact@v4
       with:
-        name: droidspaces-artifacts
+        name: pdroidspaces-artifacts
         path: dist/
         if-no-files-found: error
         retention-days: 14
@@ -201,7 +202,7 @@ jobs:
           echo
           echo
           echo "---"
-          echo "**Automated Release by Droidspaces CI**"
+          echo "**Automated Release by PDroidspaces CI**"
         } > dist/CHANGELOG.md
 
     - name: Publish GitHub Release
@@ -209,7 +210,7 @@ jobs:
       uses: softprops/action-gh-release@v2
       with:
         tag_name: ${{ env.TAG }}
-        name: Droidspaces ${{ env.TAG }}
+        name: PDroidspaces ${{ env.TAG }}
         target_commitish: ${{ github.sha }}
         files: |
           dist/*.apk
@@ -219,11 +220,3 @@ jobs:
         body_path: dist/CHANGELOG.md
         draft: false
         prerelease: false
-
-    # The site reads the latest release only when it builds. A release made with
-    # GITHUB_TOKEN starts no other workflow, so tell the site from here.
-    - name: Rebuild droidspaces.org
-      if: env.TAG != ''
-      env:
-        GH_TOKEN: ${{ secrets.WEBPAT }}
-      run: gh api repos/droidspaces/droidspaces.github.io/dispatches -f event_type=docs-updated

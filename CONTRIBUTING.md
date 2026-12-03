@@ -1,12 +1,12 @@
 English | [简体中文](./Documentation/zh-CN/CONTRIBUTING.md)
 
-# Contributing to Droidspaces
+# Contributing to PDroidspaces
 
 ## Philosophy
 
 > A feature that doesn't exist is better than a broken implementation.
 
-Droidspaces runs on two distinct platforms: Android, on hardware ranging from ancient
+PDroidspaces is a privacy-hardened fork of [Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS) and preserves the same core engineering discipline. It runs on two distinct platforms: Android, on hardware ranging from ancient
 vendor-frozen 3.10 kernels to modern GKI devices across dozens of SoCs and OEMs, and Linux
 desktop environments. A patch that works on your setup and breaks on someone else's is not a
 contribution, it is a regression. Every change introduced into core must uphold this
@@ -19,18 +19,20 @@ cost 1,550 deleted lines and a class of host-root command injection bugs to undo
 [Reuse Inventory](#reuse-inventory) below exists so you never have to guess whether
 something already exists.
 
-## Non-goals
+## Fork Scope and Privacy Goals
 
-**Hiding Droidspaces from root or integrity detectors is out of scope.** That covers apps
-such as Momo, Native Test, Duck Detector and Play Integrity, and every trace they look for:
-mounts in `mountinfo`, abstract sockets, `/dev/pts` nodes, network interfaces, process
-names. Droidspaces is a container runtime, and LXC and Docker don't hide themselves either.
-Issues and pull requests asking for this are closed without discussion. If you need it,
-keep it in your own fork.
+**PDroidspaces** focuses on minimizing host-visible runtime artifacts (private filesystem Unix
+sockets instead of global `@droidspaces*` abstract sockets, detached `devpts` session PTYs
+instead of host `uid=0` `/dev/pts` nodes, and private mount-namespace `.img` mounts) while
+staying drop-in compatible with upstream containers, `/data/local/Droidspaces` workspaces, and
+upstream bugfixes.
+
+Do **not** open issues or PRs related to PDroidspaces or host-visibility/hiding on upstream
+`ravindu644/Droidspaces-OSS`: those belong strictly to this fork.
 
 ## Platform Scope
 
-Droidspaces core must work correctly on both Android and Linux. These are not
+PDroidspaces core must work correctly on both Android and Linux. These are not
 interchangeable environments and must be treated as separate targets.
 
 ### Platform Detection
@@ -136,6 +138,16 @@ not tracked, so `make clean` after those.
 
 Useful options: `V=1` for full compiler command lines, `NO_STRIP=1` to keep symbols,
 `MUSL_CROSS=dir` to point at a directory of `<triplet>-gcc`.
+
+With Nix Flakes enabled, you can also build or enter a devShell directly:
+
+```
+nix build .#aarch64     # static stripped aarch64 binary
+nix build .#x86_64      # static stripped x86_64 binary
+nix build               # static stripped native binary
+nix develop             # shell with MUSL_CROSS, gnumake, clang-format, adb
+nix develop --command make aarch64
+```
 
 The build runs with `-Wall -Wextra -Wpedantic -Werror` plus format, shadow, and truncation
 warnings. A warning is a build failure, not a review comment.

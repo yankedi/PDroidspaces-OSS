@@ -1,12 +1,12 @@
 [English](../../CONTRIBUTING.md) | 简体中文
 
-# 参与 Droidspaces 贡献
+# 参与 PDroidspaces 贡献
 
 ## 理念
 
 > 一个不存在的功能，好过一个有 Bug 的实现。
 
-Droidspaces 运行在两种截然不同的平台上：Android（硬件范围从古老的厂商冻结 3.10 内核到
+PDroidspaces 是 [Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS) 的隐私加固分支，并遵循同样的核心工程原则。它运行在两种截然不同的平台上：Android（硬件范围从古老的厂商冻结 3.10 内核到
 现代 GKI 设备，涵盖数十种 SoC 和 OEM）以及 Linux 桌面环境。一个在你的环境上能正常工作、
 却在别人的环境上会出问题的补丁，不是贡献，而是倒退。每一个被合入核心的改动，都必须毫无
 例外地遵守这份契约。
@@ -16,9 +16,15 @@ Droidspaces 运行在两种截然不同的平台上：Android（硬件范围从�
 它，代价是删掉 1,550 行代码，以及修复一整类主机 root 命令注入漏洞。下面的
 [复用清单](#复用清单)存在的意义，就是让你永远不必猜测某个东西是否已经存在。
 
+## 分支定位与隐私目标
+
+**PDroidspaces** 在保持与上游容器、`/data/local/Droidspaces` 工作目录及上游修复完全兼容的前提下，专注于最小化宿主机侧可见的运行时痕迹（包括用工作目录下私有文件 Unix Socket 替代 `@droidspaces*` 抽象套接字、用独立 `devpts` 实例替代宿主机 `uid=0` 的 `/dev/pts` 节点，以及用私有挂载命名空间隔离 `.img` 根文件系统挂载）。
+
+请**不要**将与 PDroidspaces 或宿主机痕迹隐藏相关的 Issue / PR 提交到上游 `ravindu644/Droidspaces-OSS`，这类改动仅属于本分支维护范围。
+
 ## 平台范围
 
-Droidspaces 核心必须同时在 Android 和 Linux 上正确工作。这两个环境不可互换，必须作为独立
+PDroidspaces 核心必须同时在 Android 和 Linux 上正确工作。这两个环境不可互换，必须作为独立
 的目标平台对待。
 
 ### 平台检测
@@ -115,6 +121,16 @@ make clean
 
 常用选项：`V=1` 显示完整编译命令行，`NO_STRIP=1` 保留符号，`MUSL_CROSS=dir` 指定存放
 `<triplet>-gcc` 的目录。
+
+如果启用了 Nix Flakes，也可以直接构建或进入开发环境：
+
+```
+nix build .#aarch64     # 构建静态 stripped aarch64 二进制
+nix build .#x86_64      # 构建静态 stripped x86_64 二进制
+nix build               # 构建当前架构静态 stripped 二进制
+nix develop             # 进入含 MUSL_CROSS、gnumake、clang-format、adb 的开发 Shell
+nix develop --command make aarch64
+```
 
 构建启用了 `-Wall -Wextra -Wpedantic -Werror`，以及格式化、变量遮蔽和截断相关的警告。一个
 警告就是一次构建失败，而不是一条评审意见。

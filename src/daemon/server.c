@@ -442,8 +442,7 @@ int ds_daemon_run(int foreground, char **argv) {
   }
 
   if (prepare_daemon_sock_dir() < 0) {
-    ds_error("daemon: failed to prepare socket directory: %s",
-             strerror(errno));
+    ds_error("daemon: failed to prepare socket directory: %s", strerror(errno));
     return 1;
   }
   unlink(sock_path);
@@ -501,7 +500,7 @@ int ds_daemon_run(int foreground, char **argv) {
     sigaction(SIGINT, &sa, NULL);
   }
 
-  fprintf(stdout, "\nDroidspaces Daemon - v" DS_VERSION "\n\n");
+  fprintf(stdout, "\n" DS_PROJECT_NAME " Daemon - v" DS_VERSION "\n\n");
   fflush(stdout);
   ds_log("Listening on %s (PID %d)", sock_path, getpid());
 

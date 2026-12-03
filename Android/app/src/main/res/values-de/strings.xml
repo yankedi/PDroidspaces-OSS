@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App Info -->
-    <string name="app_name" translatable="false">Droidspaces</string>
+    <string name="app_name" translatable="false">PDroidspaces</string>
     <!-- Welcome Screen -->
     <string name="get_started">Loslegen</string>
     <!-- Root Check Screen -->
@@ -52,11 +52,10 @@
     <string name="dynamic_color">System-Standardfarbpalette anwenden</string>
     <string name="dynamic_color_description">Android 12+ Monet-Theming (Material You) verwenden</string>
     <string name="about_section">Über</string>
-    <string name="about_droidspaces">Über Droidspaces</string>
+    <string name="about_droidspaces">Über PDroidspaces</string>
     <string name="about_description">LXC-ähnlicher Container-Manager für Android</string>
     <string name="developers">Entwickler</string>
     <string name="developer_ravindu644" translatable="false">ravindu644</string>
-    <string name="developer_ravindu644_role">Betreuer</string>
     <string name="telegram_channel">Telegram-Kanal</string>
     <string name="contributors">Mitwirkende</string>
     <string name="github">GitHub</string>
@@ -359,7 +358,7 @@
     <string name="select_user_to_enter">Benutzer auswählen, mit welcher der Container aufgerufen werden soll:</string>
     <string name="notification_permission_title">Benachrichtigungsberechtigung</string>
     <string name="notification_permission_rationale">Droidspaces muss eine permanente Benachrichtigung anzeigen, damit die Terminalsitzungen im Hintergrund weiterlaufen können. Ohne diese Benachrichtigung könnte Android (insbesondere auf Samsung-Geräten) den Terminaldienst unerwartet beenden.</string>
-    <string name="notification_title">Droidspaces Terminal</string>
+    <string name="notification_title">PDroidspaces Terminal</string>
     <string name="notification_action_exit">BEENDEN</string>
     <string name="notification_wakelock_on">Wake Lock: EIN</string>
     <string name="notification_wakelock_off">Wake Lock: AUS</string>
@@ -378,7 +377,7 @@
     <string name="starting_resizing">Größenänderung wird gestartet...</string>
     <string name="help_card_title">Neu bei Droidspaces?</string>
     <string name="help_card_message">Hier tippen, um zu erfahren, wie Sie Ihren ersten Linux-Container einrichten!</string>
-    <string name="help_card_url" translatable="false">https://github.com/ravindu644/Droidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
+    <string name="help_card_url" translatable="false">https://github.com/yankedi/PDroidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
     <string name="privileged_mode">Privilegierter Modus</string>
     <string name="privileged_nomask_desc">Jail-Masken deaktivieren, um Schreibzugriff auf /proc und /sys zu ermöglichen. Hinweis: /sys bleibt schreibgeschützt, sofern nicht auch der Hardwarezugriff aktiviert ist.</string>
     <string name="privileged_nocaps_desc">Auf keinerlei Linux-Funktionen verzichten (vollständige Root-Rechte).</string>

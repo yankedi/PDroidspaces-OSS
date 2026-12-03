@@ -50,11 +50,10 @@
     <string name="dynamic_color">सिस्टम का डिफ़ॉल्ट रंग पैलेट लागू करें</string>
     <string name="dynamic_color_description">Android 12+ Monet थीमिंग (Material You) का उपयोग करें</string>
     <string name="about_section">परिचय</string>
-    <string name="about_droidspaces">Droidspaces के बारे में</string>
+    <string name="about_droidspaces">PDroidspaces के बारे में</string>
     <string name="about_description">Android के लिए LXC-शैली का कंटेनर मैनेजर</string>
     <string name="developers">डेवलपर</string>
     <string name="developer_ravindu644" translatable="false">ravindu644</string>
-    <string name="developer_ravindu644_role">बैकएंड, UI</string>
     <string name="telegram_channel">टेलीग्राम चैनल</string>
     <string name="contributors">योगदानकर्ता</string>
     <string name="github">GitHub</string>

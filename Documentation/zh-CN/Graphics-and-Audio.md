@@ -19,7 +19,7 @@ keywords: gpu, acceleration, droidspaces, termux, x11, virgl, turnip, adreno, pu
 2. 在 Termux 中运行设置脚本。它会把 Termux:X11、VirGL 和 PulseAudio 安装进 Termux，并针对 Android 的音频栈修改 PulseAudio 的配置：
 
    ```bash
-   curl -fsSL https://github.com/ravindu644/Droidspaces-OSS/raw/refs/heads/dev/scripts/setup-termux.sh | bash
+   curl -fsSL https://github.com/yankedi/PDroidspaces-OSS/raw/refs/heads/main/scripts/setup-termux.sh | bash
    ```
 
 这样就完成了。之后你不需要在 Termux 里手动启动任何东西。

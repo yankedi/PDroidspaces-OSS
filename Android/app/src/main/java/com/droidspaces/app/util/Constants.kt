@@ -25,7 +25,7 @@ object Constants {
     // model default and the config parser default (they used to disagree).
     const val DEFAULT_NET_MODE = "nat"
 
-    const val KERNEL_CONFIG_DOC_URL = "https://github.com/ravindu644/Droidspaces-OSS/blob/main/Documentation/Kernel-Configuration.md"
+    const val KERNEL_CONFIG_DOC_URL = "https://github.com/yankedi/PDroidspaces-OSS/blob/main/Documentation/Kernel-Configuration.md"
 
     // Minimum storage requirements
     const val MIN_STORAGE_GB = 4

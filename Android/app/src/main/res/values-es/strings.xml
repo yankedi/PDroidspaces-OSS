@@ -44,11 +44,10 @@
     <string name="language">Idioma</string>
     <string name="system_default">Predeterminado del sistema</string>
     <string name="about_section">Acerca de</string>
-    <string name="about_droidspaces">Acerca de Droidspaces</string>
+    <string name="about_droidspaces">Acerca de PDroidspaces</string>
     <string name="about_description">Gestor de contenedores Linux (estilo LXC) para Android</string>
     <string name="developers">Desarrolladores</string>
     <string name="developer_ravindu644" translatable="false">ravindu644</string>
-    <string name="developer_ravindu644_role">Mantenedor</string>
     <string name="telegram_channel">Canal de Telegram</string>
     <string name="contributors">Colaboradores</string>
     <string name="github">GitHub</string>

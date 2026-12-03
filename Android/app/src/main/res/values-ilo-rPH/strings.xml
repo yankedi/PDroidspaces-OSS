@@ -44,11 +44,10 @@
     <string name="dynamic_color">Usaren ti Default Color Palette ti Sistema</string>
     <string name="dynamic_color_description">Usaren ti Android 12+ Monet theming (Material You)</string>
     <string name="about_section">Maipanggep</string>
-    <string name="about_droidspaces">Maipanggep iti Droidspaces</string>
+    <string name="about_droidspaces">Maipanggep iti PDroidspaces</string>
     <string name="about_description">LXC-Style container manager para iti Android</string>
     <string name="developers">(Dagiti) Developer</string>
     <string name="developer_ravindu644" translatable="false">ravindu644</string>
-    <string name="developer_ravindu644_role">Backend, UI</string>
     <string name="telegram_channel">Telegram Channel</string>
     <string name="contributors">Dagiti Contributor</string>
     <string name="github">GitHub</string>

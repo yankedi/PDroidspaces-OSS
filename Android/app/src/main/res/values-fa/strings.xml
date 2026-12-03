@@ -100,7 +100,6 @@
     <string name="daemon_mode">حالت دایمون</string>
     <string name="daemon_mode_description">اجرای DroidSpaces به‌عنوان یک سرویس پس‌زمینهٔ دائمی در سطح سیستم، برای دور زدن محدودیت‌های seccomp در Magisk، APatch، GrapheneOS و موارد مشابه. این قابلیت با دریافت و اجرای دستورها از فضای کاربری، امکان انجام عملیات با سطح دسترسی بالا را فراهم می‌کند (نیاز به راه‌اندازی مجدد دستگاه).</string>
     <string name="about_description">مدیریت‌کننده کانتینر به سبک LXC برای اندروید</string>
-    <string name="developer_ravindu644_role">مسئول نگهداری</string>
     <string name="view_logs">مشاهده لاگ‌ها</string>
     <string name="storage_option">حافظه</string>
     <string name="hw_option">HW</string>
@@ -145,7 +144,7 @@
     <string name="telegram_channel">کانال تلگرام</string>
     <string name="generate_bug_report">ایجاد یک گزارش خطا</string>
     <string name="stopping_container">درحال توقف کانتینر...</string>
-    <string name="about_droidspaces">درباره Droidspaces</string>
+    <string name="about_droidspaces">درباره PDroidspaces</string>
     <string name="developers">توسعه دهنده(گان)</string>
     <string name="symlink_integration_description">یک symlink در مسیر \"/system/bin\" ایجاد می‌کند تا بتوانید به دستور \"droidspaces\" از طریق شل روت اندروید دسترسی داشته باشید. هشدار: فعال‌کردن این گزینه در صورت استفاده از سیستم مونت مبتنی بر متاماژول های OverlayFS باعث bootloop می‌شود. این گزینه را فقط در صورت استفاده از سیستم مونت مبتنی بر Magic Mount یا سیستم مونت nomount مبتنی بر کرنل فعال کنید (نیاز به راه‌اندازی مجدد دستگاه)</string>
     <string name="pulseaudio_option">PulseAudio</string>

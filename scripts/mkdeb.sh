@@ -59,12 +59,13 @@ Version: $pkg_version
 Section: utils
 Priority: optional
 Architecture: $deb_arch
-Maintainer: Droidspaces contributors <droidcasts@protonmail.com>
+Maintainer: yankedi (based on Droidspaces by ravindu644)
 Installed-Size: $installed_size
-Homepage: https://github.com/ravindu644/Droidspaces-OSS
-Description: Lightweight Linux container runtime for Android and Linux
- Droidspaces is a static, namespace-based container runtime with support for
- full init systems such as systemd, OpenRC, runit, s6, and SysV init.
+Homepage: https://github.com/yankedi/PDroidspaces-OSS
+Description: Privacy-hardened Linux container runtime for Android and Linux
+ PDroidspaces is a privacy-hardened fork of Droidspaces, a static,
+ namespace-based container runtime with support for full init systems such as
+ systemd, OpenRC, runit, s6, and SysV init.
 EOF_CONTROL
 
     chmod 0755 "$pkg_root/DEBIAN"

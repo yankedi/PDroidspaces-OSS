@@ -50,11 +50,10 @@
     <string name="dynamic_color">Использовать системную цветовую палитру</string>
     <string name="dynamic_color_description">Использовать оформление Monet (Material You) Android 12+</string>
     <string name="about_section">О приложении</string>
-    <string name="about_droidspaces">О Droidspaces</string>
+    <string name="about_droidspaces">О PDroidspaces</string>
     <string name="about_description">Менеджер контейнеров в стиле LXC для Android</string>
     <string name="developers">Разработчики</string>
     <string name="developer_ravindu644" translatable="false">ravindu644</string>
-    <string name="developer_ravindu644_role">Backend, UI</string>
     <string name="telegram_channel">Telegram-канал</string>
     <string name="contributors">Участники</string>
     <string name="github">GitHub</string>

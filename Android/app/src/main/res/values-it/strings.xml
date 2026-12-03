@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App Info -->
-    <string name="app_name" translatable="false">Droidspaces</string>
+    <string name="app_name" translatable="false">PDroidspaces</string>
     <!-- Welcome Screen -->
     <string name="get_started">Inizia</string>
     <!-- Root Check Screen -->
@@ -56,11 +56,10 @@
     <string name="symlink_integration">Integra Droidspaces nel percorso di sistema</string>
     <string name="symlink_integration_description">Crea un symlink in /system/bin per accedere al comando droidspaces nella shell root Android. ATTENZIONE: ABILITARE QUESTO CAUSA UN BOOTLOOP SE IL TUO SISTEMA DI MOUNT È OVERLAYFS meta modules. Usa questa opzione solo con un sistema di mount basato su Magic Mount o un sistema di montaggio nomount basato sul kernel (Riavvio richiesto)</string>
     <string name="about_section">Informazioni</string>
-    <string name="about_droidspaces">Informazioni su Droidspaces</string>
+    <string name="about_droidspaces">Informazioni su PDroidspaces</string>
     <string name="about_description">Gestore di contenitori LXC-Style per Android</string>
     <string name="developers">Sviluppatore/i</string>
     <string name="developer_ravindu644" translatable="false">ravindu644</string>
-    <string name="developer_ravindu644_role">Manutentore</string>
     <string name="telegram_channel">Canale Telegram</string>
     <string name="contributors">Contributori</string>
     <string name="github">GitHub</string>
@@ -316,7 +315,7 @@
     <string name="starting_resizing">Avvio operazione di ridimensionamento...</string>
     <string name="help_card_title">Nuovo su Droidspaces?</string>
     <string name="help_card_message">Tocca qui per imparare come configurare il tuo primo contenitore Linux!</string>
-    <string name="help_card_url" translatable="false">https://github.com/ravindu644/Droidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
+    <string name="help_card_url" translatable="false">https://github.com/yankedi/PDroidspaces-OSS/blob/main/Documentation/Installation-Android.md</string>
     <string name="privileged_mode">Modalità Privilegiata</string>
     <string name="privileged_nomask_desc">Disabilita le maschere jail per consentire l\'accesso in scrittura a /proc e /sys. Nota: /sys rimane in sola lettura a meno che sia abilitato anche l\'Accesso Hardware.</string>
     <string name="privileged_nocaps_desc">Non eliminare alcuna capability Linux (piena potenza root).</string>
@@ -412,7 +411,7 @@
     <string name="custom_init_error_absolute">Il percorso deve essere assoluto (inizia con /)</string>
     <string name="custom_init_label">Binario Init personalizzato</string>
     <string name="repo_dl_error_unknown">Errore sconosciuto</string>
-    <string name="notification_title">Terminale Droidspaces</string>
+    <string name="notification_title">Terminale PDroidspaces</string>
     <string name="welcome_headline">Linux reale sul tuo telefono</string>
     <string name="welcome_body">Droidspaces esegue distribuzioni complete all\'interno di container, sfruttando il kernel del tuo dispositivo. Nessun emulatore, nessuna macchina virtuale.</string>
     <string name="next">Prossimo</string>
@@ -586,7 +585,7 @@
     <string name="saving_override">Salvataggio dell\'override…</string>
     <string name="experimental_section">Sperimentale</string>
     <string name="storage_location_custom">Scegli una cartella</string>
-    <string name="app_update_message">Droidspaces %1$s è pronto. Tocca per aprire la release su GitHub.</string>
+    <string name="app_update_message">PDroidspaces %1$s è pronto. Tocca per aprire la release su GitHub.</string>
     <string name="discard_edits_title">Scartare le modifiche?</string>
     <string name="export_container_title">Esporta %1$s</string>
     <string name="network_mode_host_desc">Condivide la rete del telefono</string>

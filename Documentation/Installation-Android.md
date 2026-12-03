@@ -26,7 +26,7 @@ You need two things.
 
 ## Step 1: Install the app
 
-1. Download the APK from the [latest release](https://github.com/ravindu644/Droidspaces-OSS/releases/latest) and install it.
+1. Download the APK from the [latest release](https://github.com/yankedi/PDroidspaces-OSS/releases/latest) and install it.
 2. On KernelSU and APatch, allow root for the Droidspaces app in your root manager first. Magisk asks when the app requests it.
 3. Open the app and tap **Get Started**.
 4. Tap **Check Root Access** and, on Magisk, allow the request.

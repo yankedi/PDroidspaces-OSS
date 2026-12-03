@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Droidspaces</string>
+    <string name="app_name" translatable="false">PDroidspaces</string>
     <string name="checking_root">Se verifică accesul permisiunilor de root...</string>
     <string name="root_denied">Permisiunile de root nu au fost acordate</string>
     <string name="root_required_message">Permmisiunile de root sunt necesare pentru a gestiona containere.</string>
@@ -45,9 +45,8 @@
     <string name="daemon_mode">Modul daemon</string>
     <string name="daemon_mode_description">Rulează Droidspaces ca un proces persistent la nivel de sistem pentru a evita blocările seccomp de la Magisk/APatch, GrapheneOS, etc. Această setare adaugă posibilitatea de a rula operații cu permisiuni crescute prin preluarea și executarea comenzilor din userspace (Restart necesar).</string>
     <string name="about_section">Despre</string>
-    <string name="about_droidspaces">Despre Droidspaces</string>
+    <string name="about_droidspaces">Despre PDroidspaces</string>
     <string name="developers">Dezvoltator(i)</string>
-    <string name="developer_ravindu644_role">Maintainer</string>
     <string name="telegram_channel">Canal de Telegram</string>
     <string name="contributors">Contribuitori</string>
     <string name="source_code">Sursa de cod</string>

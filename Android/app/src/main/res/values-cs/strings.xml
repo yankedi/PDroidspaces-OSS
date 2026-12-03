@@ -71,10 +71,9 @@
     <string name="symlink_integration">Začlenit Droidspaces do systémové cesty</string>
     <string name="symlink_integration_description">Vytvoří symbolický odkaz v /system/bin, aby byl příkaz droidspaces dostupný v rootovém shellu Androidu. VAROVÁNÍ: ZAPNUTÍ ZPŮSOBÍ BOOTLOOP, POKUD VÁŠ SYSTÉM PŘIPOJENÍ POUŽÍVÁ METAMODULY OVERLAYFS. Tuto možnost používejte pouze se systémem připojení založeným na Magic Mount nebo se systémem nomount implementovaným v jádře (vyžaduje restart)</string>
     <string name="about_section">O aplikaci</string>
-    <string name="about_droidspaces">O aplikaci Droidspaces</string>
+    <string name="about_droidspaces">O aplikaci PDroidspaces</string>
     <string name="about_description">Správce kontejnerů ve stylu LXC pro Android</string>
     <string name="developers">Vývojáři</string>
-    <string name="developer_ravindu644_role">Správce projektu</string>
     <string name="telegram_channel">Kanál na Telegramu</string>
     <string name="contributors">Přispěvatelé</string>
     <string name="github">GitHub</string>
@@ -381,7 +380,7 @@
     <string name="select_user_to_enter">Vyberte uživatele, pod kterým chcete vstoupit do kontejneru:</string>
     <string name="notification_permission_title">Oprávnění k oznámením</string>
     <string name="notification_permission_rationale">Droidspaces musí zobrazovat trvalé oznámení, aby relace terminálu zůstaly spuštěné na pozadí. Bez něj může Android (zejména na zařízeních Samsung) službu terminálu neočekávaně ukončit.</string>
-    <string name="notification_title">Terminál Droidspaces</string>
+    <string name="notification_title">Terminál PDroidspaces</string>
     <string name="notification_action_exit">UKONČIT</string>
     <string name="notification_wakelock_on">Zámek probuzení: ZAPNUT</string>
     <string name="notification_wakelock_off">Zámek probuzení: VYPNUT</string>
@@ -516,7 +515,7 @@
     <string name="experimental_section">Experimentální</string>
     <string name="treat_as_64bit">Použít 64bitový backend</string>
     <string name="treat_as_64bit_description">Váš operační systém je 32bitový, ale jádro je 64bitové. Nainstaluje se 64bitový backend a místo toho se zobrazí 64bitové obrazy rootfs.</string>
-    <string name="app_update_message">Droidspaces %1$s je připraven. Klepnutím otevřete toto vydání na GitHubu.</string>
+    <string name="app_update_message">PDroidspaces %1$s je připraven. Klepnutím otevřete toto vydání na GitHubu.</string>
     <string name="updates_section">Aktualizace</string>
     <string name="check_app_updates">Kontrolovat aktualizace aplikace</string>
     <string name="check_app_updates_description">Při otevření aplikace vyhledá nové vydání na GitHubu</string>
