@@ -8,19 +8,19 @@
 
 # PDroidspaces
 
-**PDroidspaces**（`P` 意为 Privacy / 隐私）是基于 [ravindu644](https://github.com/ravindu644) 与原项目组开发的 [Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS) 的隐私加固分支。
+**PDroidspaces**（`P` 意为 Privacy / 隐私）是基于 [ravindu644](https://github.com/ravindu644) 与原项目组开发的 [Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS) 的低侵入隐私分支。
 
-PDroidspaces 在已 root 的 Android 手机或 Linux PC 上，以容器方式运行完整的 Linux 发行版。每个容器都在宿主机内核上启动自己的 init 系统，无论是 systemd、OpenRC 还是其他，同时尽可能减少对宿主机可见的运行时痕迹。它与上游的容器、配置文件、SELinux 策略（`droidspacesd`）、`/data/local/Droidspaces` 工作目录以及 `droidspaces` CLI 命令保持完全兼容，可原地平滑替换。
+PDroidspaces 在已 root 的 Android 手机或 Linux PC 上，以容器方式运行完整的 Linux 发行版。每个容器都在宿主机内核上启动自己的 init 系统，无论是 systemd、OpenRC 还是其他。本分支专注于**保持对 Android 宿主系统的最小侵入**，将运行时的 PTY、IPC 套接字与根文件系统挂载收敛在私有命名空间与工作目录中，避免污染宿主机全局视图。它与上游的容器、配置文件、SELinux 策略（`droidspacesd`）、`/data/local/Droidspaces` 工作目录以及 `droidspaces` CLI 命令保持完全兼容，可原地平滑替换。
 
 **这并非模拟器，也不是虚拟机**，程序以原生速度运行。所有功能都由一个不到 400 KB 的静态二进制完成，Android 应用则负责驱动它，让你无需终端即可上手。
 
-## 隐私加固特性（本分支新增）
+## 最小化宿主机侵入（本分支新增）
 
-相较于上游 Droidspaces-OSS，PDroidspaces 额外引入了三项宿主机痕迹隔离补丁：
+PDroidspaces 的设计目标是尽可能保持 Android 宿主系统的整洁与低侵入。相较于上游 Droidspaces-OSS，本分支引入三项隔离改动，将运行时资源收敛在容器与工作目录私有范围内：
 
-1. **隔离 `devpts` 会话 PTY（`fsopen`/`fsconfig`/`fsmount` + `TIOCGPTPEER`）**：容器会话 PTY 在独立挂载的私有 `devpts` 实例中分配，不再占用宿主机 `/dev/pts`，消除宿主机侧 `uid=0` 的 `/dev/pts` 节点暴露。
-2. **私有文件系统 Unix Socket（`<workspace>/Sock/`）**：将全局 `@droidspaces*` 抽象命名空间 Unix Socket 替换为 `<workspace>/Sock/daemon.sock` 与 `<workspace>/Sock/cmd/<safe>.cmd` 文件系统套接字（Android 端权限 `0700`/`0600`，Linux 端 `0750`/`0660 root:droidspaces`），避免在 `/proc/net/unix` 暴露全局抽象套接字特征。
-3. **私有挂载命名空间挂载 `.img` 根文件系统（`unshare(CLONE_NEWNS)` + `MS_SLAVE` 于 `<workspace>/Mnt/`）**：容器 `.img` 稀疏镜像与 loop 设备挂载保持在容器私有挂载命名空间树内，不再向宿主机 `/proc/1/mountinfo` 或应用进程的挂载表暴露 `/mnt/Droidspaces` 等全局挂载路径。
+1. **独立 `devpts` 会话 PTY（`fsopen`/`fsconfig`/`fsmount` + `TIOCGPTPEER`）**：在独立挂载的私有 `devpts` 实例中分配容器会话 PTY，不再占用宿主机 `/dev/pts`，避免在 Android 宿主机中产生容器会话 PTY 节点。
+2. **私有文件系统 Unix Socket（`<workspace>/Sock/`）**：使用 `<workspace>/Sock/daemon.sock` 与 `<workspace>/Sock/cmd/<safe>.cmd` 文件系统套接字（Android 端权限 `0700`/`0600`，Linux 端 `0750`/`0660 root:droidspaces`）替代全局 `@droidspaces*` 抽象命名空间套接字，将 IPC 通信收束在工作目录权限边界内，不再注册到宿主机全局抽象套接字表。
+3. **私有挂载命名空间挂载 `.img` 根文件系统（`unshare(CLONE_NEWNS)` + `MS_SLAVE` 于 `<workspace>/Mnt/`）**：将容器 `.img` 稀疏镜像与 loop 设备挂载隔离在容器私有挂载命名空间树内，不再向 Android 宿主机全局挂载表（`/proc/1/mountinfo` 及各应用挂载命名空间）传播 `/mnt/Droidspaces` 等挂载点。
 
 ## 你能得到什么
 
@@ -113,9 +113,9 @@ nix develop             # 进入含 musl 交叉工具链、clang-format、adb �
 
 ## 社区与贡献
 
-Bug 反馈与功能建议（含本分支的隐私加固相关问题）：[GitHub issues](https://github.com/yankedi/PDroidspaces-OSS/issues)。
+Bug 反馈与功能建议（含本分支的低侵入隔离改动）：[GitHub issues](https://github.com/yankedi/PDroidspaces-OSS/issues)。
 
-请**不要**将本分支的问题或涉及“隐藏容器 / 过环境检测”的需求提交到上游 [ravindu644/Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS)，上游明确不接受检测对抗类需求。
+请**不要**将 PDroidspaces 分支特有问题或宿主机低侵入隔离相关需求提交到上游 [ravindu644/Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS)，这类改动仅由本分支独立维护。
 
 代码贡献请先阅读 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 

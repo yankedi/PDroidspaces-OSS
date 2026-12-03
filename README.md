@@ -8,19 +8,19 @@ English | [简体中文](./Documentation/zh-CN/README.md)
 
 # PDroidspaces
 
-**PDroidspaces** (`P` = Privacy) is a privacy-hardened fork of [Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS) by [ravindu644](https://github.com/ravindu644) and contributors.
+**PDroidspaces** (`P` = Privacy) is a low-intrusion, privacy-focused fork of [Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS) by [ravindu644](https://github.com/ravindu644) and contributors.
 
-PDroidspaces runs full Linux distributions as containers on a rooted Android phone or a Linux PC. Each container boots its own init system, whether systemd, OpenRC or any other, on the host's kernel, while minimizing host-visible runtime artifacts. It stays drop-in compatible with upstream containers, configuration files, SELinux policy (`droidspacesd`), `/data/local/Droidspaces` workspaces, and CLI commands (`droidspaces`).
+PDroidspaces runs full Linux distributions as containers on a rooted Android phone or a Linux PC. Each container boots its own init system, whether systemd, OpenRC or any other, on the host's kernel. This fork focuses on **keeping intrusion into the host Android system to a minimum**, scoping runtime PTYs, IPC sockets, and image mounts privately instead of polluting host-global namespaces. It stays drop-in compatible with upstream containers, configuration files, SELinux policy (`droidspacesd`), `/data/local/Droidspaces` workspaces, and CLI commands (`droidspaces`).
 
 **There is no emulation and no virtual machine**, so programs run at native speed. One static binary under 400 KB does all of it, and the Android app drives that binary so you never need a terminal to get started.
 
-## Privacy Enhancements (Fork Additions)
+## Minimal Host Intrusion (Fork Additions)
 
-Compared to upstream Droidspaces-OSS, PDroidspaces adds three host-isolation patches:
+PDroidspaces is designed to leave the host Android system as clean and untouched as possible. Compared to upstream Droidspaces-OSS, it adds three isolation changes that keep container runtime state out of host-global namespaces:
 
-1. **Detached `devpts` session PTYs (`fsopen`/`fsconfig`/`fsmount` + `TIOCGPTPEER`)**: Container session PTYs are allocated on a private detached `devpts` superblock instead of the host `/dev/pts`, eliminating host-visible `uid=0` `/dev/pts` nodes.
-2. **Private filesystem Unix sockets (`<workspace>/Sock/`)**: Replaces global `@droidspaces*` abstract Unix sockets with filesystem sockets under `<workspace>/Sock/daemon.sock` and `<workspace>/Sock/cmd/<safe>.cmd` (`0700`/`0600` on Android, `0750`/`0660 root:droidspaces` on Linux), eliminating entries in `/proc/net/unix` abstract namespaces.
-3. **Private mount-namespace `.img` mounts (`unshare(CLONE_NEWNS)` + `MS_SLAVE` under `<workspace>/Mnt/`)**: Container rootfs `.img` loop mounts stay private to the container's mount namespace tree rather than exposing global `/mnt/Droidspaces` mounts in `/proc/1/mountinfo` or app mount tables.
+1. **Detached `devpts` session PTYs (`fsopen`/`fsconfig`/`fsmount` + `TIOCGPTPEER`)**: Allocates container session PTYs on a private detached `devpts` superblock instead of the host `/dev/pts`, keeping container session PTY nodes out of the host Android `/dev/pts` table.
+2. **Private filesystem Unix sockets (`<workspace>/Sock/`)**: Replaces global `@droidspaces*` abstract Unix sockets with filesystem sockets under `<workspace>/Sock/daemon.sock` and `<workspace>/Sock/cmd/<safe>.cmd` (`0700`/`0600` on Android, `0750`/`0660 root:droidspaces` on Linux), keeping IPC private to the workspace instead of registering entries in the host-global abstract socket namespace.
+3. **Private mount-namespace `.img` mounts (`unshare(CLONE_NEWNS)` + `MS_SLAVE` under `<workspace>/Mnt/`)**: Keeps container rootfs `.img` loop mounts isolated inside the container's own mount namespace tree instead of propagating global `/mnt/Droidspaces` mounts into the host Android mount table (`/proc/1/mountinfo` and app mount namespaces).
 
 ## What you get
 
@@ -113,9 +113,9 @@ Guides live in [Documentation/](Documentation/) (upstream's general documentatio
 
 ## Community and contributing
 
-Bugs and feature requests (including fork-specific privacy issues): [GitHub issues](https://github.com/yankedi/PDroidspaces-OSS/issues).
+Bugs and feature requests (including fork-specific low-intrusion isolation changes): [GitHub issues](https://github.com/yankedi/PDroidspaces-OSS/issues).
 
-Please do **not** open issues about PDroidspaces or host-visibility/hiding requests on upstream [ravindu644/Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS), as host-detector hiding is explicitly out of scope upstream.
+Please do **not** report PDroidspaces-specific issues or requests for host-footprint isolation to upstream [ravindu644/Droidspaces-OSS](https://github.com/ravindu644/Droidspaces-OSS), as those changes live solely in this fork.
 
 Code contributions start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
