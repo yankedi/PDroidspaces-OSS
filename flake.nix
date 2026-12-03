@@ -1,5 +1,5 @@
 {
-  description = "Droidspaces - High-performance Container Runtime";
+  description = "PDroidspaces - Privacy-hardened Droidspaces Container Runtime";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/c6e5ca3c836a5f4dd9af9f2c1fc1c38f0fac988a";

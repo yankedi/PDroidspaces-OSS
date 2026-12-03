@@ -27,27 +27,77 @@
       };
   };
 
-  perSystem = {pkgs, ...}: {
-    packages.default = mkDroidspacesPackage pkgs pkgs.pkgsMusl;
-
-    legacyPackages.muslBuilds = {
+  perSystem = {pkgs, ...}: let
+    muslTargets = {
       aarch64 = mkDroidspacesPackage pkgs pkgs.pkgsCross.aarch64-multiplatform-musl;
       x86_64 = mkDroidspacesPackage pkgs pkgs.pkgsCross.musl64;
       armhf = mkDroidspacesPackage pkgs pkgs.pkgsCross.muslpi;
       x86 = mkDroidspacesPackage pkgs pkgs.pkgsCross.musl32;
       riscv64 = mkDroidspacesPackage pkgs pkgs.pkgsCross.riscv64-musl;
-
-      # Experimental
-      ppc64 = lib.warn "ppc64 support is experimental" ((mkDroidspacesPackage pkgs pkgs.pkgsCross.ppc64-musl).overrideAttrs {
-        NIX_CFLAGS_COMPILE = "-Wno-overflow";
-      });
-      ppc64le = lib.warn "ppc64le support is experimental" ((mkDroidspacesPackage pkgs pkgs.pkgsCross.musl-power).overrideAttrs {
-        NIX_CFLAGS_COMPILE = "-Wno-overflow";
-      });
     };
 
-    devShells.default = pkgs.mkShell {
-      nativeBuildInputs = [pkgs.gnumake pkgs.pkgsMusl.stdenv.cc];
+    mkMuslCross = pairs:
+      pkgs.linkFarm "pdroidspaces-musl-cross" (lib.mapAttrsToList (triplet: cross: {
+          name = "${triplet}-gcc";
+          path = "${cross.stdenv.cc}/bin/${cross.stdenv.cc.targetPrefix}gcc";
+        })
+        pairs);
+
+    muslCross = mkMuslCross {
+      "aarch64-linux-musl" = pkgs.pkgsCross.aarch64-multiplatform-musl;
+      "x86_64-linux-musl" = pkgs.pkgsCross.musl64;
+    };
+
+    muslCrossAll = mkMuslCross {
+      "aarch64-linux-musl" = pkgs.pkgsCross.aarch64-multiplatform-musl;
+      "x86_64-linux-musl" = pkgs.pkgsCross.musl64;
+      "arm-linux-musleabihf" = pkgs.pkgsCross.muslpi;
+      "i686-linux-musl" = pkgs.pkgsCross.musl32;
+      "riscv64-linux-musl" = pkgs.pkgsCross.riscv64-musl;
+    };
+
+    commonDevInputs = [
+      pkgs.gnumake
+      pkgs.pkgsMusl.stdenv.cc
+      pkgs.clang-tools
+      pkgs.android-tools
+      pkgs.python3
+      pkgs.file
+      pkgs.git
+    ];
+
+    mkDevShell = crossFarm: label:
+      pkgs.mkShell {
+        nativeBuildInputs = commonDevInputs;
+        MUSL_CROSS = "${crossFarm}";
+
+        shellHook = ''
+          echo "PDroidspaces (${label}) devShell ready (MUSL_CROSS=$MUSL_CROSS)"
+          echo "  make aarch64 | make native | make format | nix build .#aarch64"
+        '';
+      };
+  in {
+    packages =
+      muslTargets
+      // {
+        default = mkDroidspacesPackage pkgs pkgs.pkgsMusl;
+      };
+
+    legacyPackages.muslBuilds =
+      muslTargets
+      // {
+        # Experimental
+        ppc64 = lib.warn "ppc64 support is experimental" ((mkDroidspacesPackage pkgs pkgs.pkgsCross.ppc64-musl).overrideAttrs {
+          NIX_CFLAGS_COMPILE = "-Wno-overflow";
+        });
+        ppc64le = lib.warn "ppc64le support is experimental" ((mkDroidspacesPackage pkgs pkgs.pkgsCross.musl-power).overrideAttrs {
+          NIX_CFLAGS_COMPILE = "-Wno-overflow";
+        });
+      };
+
+    devShells = {
+      default = mkDevShell muslCross "aarch64+x86_64";
+      cross-all = mkDevShell muslCrossAll "all-arches";
     };
   };
 }
