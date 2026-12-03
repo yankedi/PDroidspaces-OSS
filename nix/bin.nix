@@ -77,10 +77,20 @@
         '';
       };
   in {
+    _module.args.muslCrossAll = muslCrossAll;
+
     packages =
       muslTargets
       // {
         default = mkDroidspacesPackage pkgs pkgs.pkgsMusl;
+        backend-all = pkgs.runCommand "pdroidspaces-backend-all-${version}" {} ''
+          mkdir -p $out
+          install -Dm755 ${muslTargets.x86_64}/bin/droidspaces $out/droidspaces-x86_64
+          install -Dm755 ${muslTargets.aarch64}/bin/droidspaces $out/droidspaces-aarch64
+          install -Dm755 ${muslTargets.armhf}/bin/droidspaces $out/droidspaces-armhf
+          install -Dm755 ${muslTargets.x86}/bin/droidspaces $out/droidspaces-x86
+          install -Dm755 ${muslTargets.riscv64}/bin/droidspaces $out/droidspaces-riscv64
+        '';
       };
 
     legacyPackages.muslBuilds =

@@ -155,9 +155,7 @@ nix develop --command make aarch64
 
 ### CI
 
-`.github/workflows/ci.yml` 会在每次 push 和 pull request 时执行 `make all-tarball`、
-`scripts/mkdeb.sh` 以及 gradle release 构建。它**不会**检查代码格式，所以运行 `make format`
-是你的责任。
+`.github/workflows/ci.yml` 会在每次 push 和 pull request 时完全通过 Nix 执行构建：使用 `nix build .#backend-all` 编译全部 5 个架构的静态 musl 后端二进制，再在 `nix develop .#ci` 中打包 release tarball、运行 `scripts/mkdeb.sh` 生成 Debian 包，并通过 Nix 提供的 Android SDK 与交叉工具链调用 Gradle 构建 Release APK。它**不会**检查代码格式，所以运行 `make format` 是你的责任。
 
 发布就是打一个标签：`make bump NEW=x.y.z`，提交，然后推送标签 `vx.y.z`。CI 会拒绝与
 `DS_VERSION` 不一致的标签，并发布 APK、tarball、Debian 包和 `SHA256SUMS` 文件，附带自上一个

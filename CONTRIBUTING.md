@@ -172,9 +172,7 @@ musl toolchains and never reads a binary you copied by hand.
 
 ### CI
 
-`.github/workflows/ci.yml` runs `make all-tarball`, `scripts/mkdeb.sh`, and the gradle
-release build on every push and pull request. It does **not** check formatting, so running
-`make format` is your responsibility.
+`.github/workflows/ci.yml` builds everything with Nix on every push and pull request: `nix build .#backend-all` for all 5 static musl backend binaries, followed by `nix develop .#ci` to package the tarball, run `scripts/mkdeb.sh`, and build the release APK via Gradle using the Nix-provided Android SDK and cross-compilers. It does **not** check formatting, so running `make format` is your responsibility.
 
 A release is a tag: `make bump NEW=x.y.z`, commit, then push the tag `vx.y.z`. CI refuses a
 tag that does not match `DS_VERSION`, and publishes the APK, tarball, Debian packages and a

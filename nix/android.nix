@@ -79,20 +79,22 @@
   perSystem = {
     pkgs,
     androidSdk,
+    muslCrossAll,
     system,
     ...
   }: {
     _module.args = {
       androidSdk =
         (pkgs.androidenv.composeAndroidPackages {
-          # compileSdk and AGP 8.11 in Android/app/build.gradle.kts
+          # compileSdk 36 and AGP 8.11.1 in Android/app/build.gradle.kts
           buildToolsVersions = ["35.0.0"];
           platformVersions = ["36"];
-          abiVersions = ["arm64-v8a" "armeabi-v7a" "x86_64"];
           includeEmulator = false;
           includeSources = false;
           includeSystemImages = false;
-          includeExtras = ["extras;google;m2repository" "extras;android;m2repository"];
+          includeCmake = false;
+          includeNDK = false;
+          includeExtras = [];
         }).androidsdk;
     };
 
@@ -106,19 +108,51 @@
       };
     };
 
-    devShells.app = pkgs.mkShell {
-      nativeBuildInputs = [
-        pkgs.jdk17
-        pkgs.gradle_8
-        pkgs.gnumake
-        androidSdk
-      ];
+    devShells = {
+      app = pkgs.mkShell {
+        nativeBuildInputs = [
+          pkgs.jdk17
+          pkgs.gradle_8
+          pkgs.gnumake
+          androidSdk
+        ];
 
-      shellHook = ''
-        export ANDROID_SDK_ROOT="${androidSdk}/libexec/android-sdk"
-        export ANDROID_HOME="${androidSdk}/libexec/android-sdk"
-        export JAVA_HOME="${pkgs.jdk17.home}"
-      '';
+        ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
+        ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
+        JAVA_HOME = "${pkgs.jdk17.home}";
+        MUSL_CROSS = "${muslCrossAll}";
+        ANDROID_AAPT2_OVERRIDE = "${androidSdk}/libexec/android-sdk/build-tools/35.0.0/aapt2";
+      };
+
+      ci = let
+        gradleCi = pkgs.gradle_8.override {java = pkgs.jdk17_headless;};
+      in
+        pkgs.mkShell {
+          nativeBuildInputs = [
+            pkgs.jdk17_headless
+            gradleCi
+            pkgs.gnumake
+            pkgs.dpkg
+            pkgs.python3
+            pkgs.git
+            pkgs.gnutar
+            pkgs.gzip
+            pkgs.coreutils
+            pkgs.findutils
+            pkgs.gawk
+            pkgs.gnugrep
+            pkgs.gnused
+            pkgs.file
+            pkgs.bash
+            androidSdk
+          ];
+
+          ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
+          ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
+          JAVA_HOME = "${pkgs.jdk17_headless.home}";
+          MUSL_CROSS = "${muslCrossAll}";
+          ANDROID_AAPT2_OVERRIDE = "${androidSdk}/libexec/android-sdk/build-tools/35.0.0/aapt2";
+        };
     };
   };
 }
